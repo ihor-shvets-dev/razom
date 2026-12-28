@@ -1,7 +1,7 @@
 import { Trans, useTranslation } from 'react-i18next'
+import type { DeviceName } from '../../components/DeviceIcon/DeviceIcon'
+import { DeviceIcon } from '../../components/DeviceIcon/DeviceIcon'
 import { GameCard } from '../../components/GameCard/GameCard'
-import type { IconName } from '../../components/Icon/Icon'
-import { Icon } from '../../components/Icon/Icon'
 import type { Device } from '../../games/registry'
 import { DESKTOP_FIRST, gamesByDevice } from '../../games/registry'
 import { useMediaQuery } from '../../hooks/useMediaQuery'
@@ -9,7 +9,7 @@ import { DESKTOP_SCREEN } from '../../layout/screens'
 import styles from './HomePage.module.css'
 
 /** Each group's screens from best to worst: green, yellow and red, like a traffic light. */
-const SCREENS_BEST_FIRST: Record<Device, IconName[]> = {
+const SCREENS_BEST_FIRST: Record<Device, DeviceName[]> = {
   phone: ['phone', 'tablet', 'desktop'],
   desktop: ['desktop', 'tablet', 'phone'],
 }
@@ -40,7 +40,7 @@ export function HomePage() {
               aria-label={t(`home.devices.${device}`)}
             >
               {SCREENS_BEST_FIRST[device].map((name) => (
-                <Icon key={name} name={name} size={28} />
+                <DeviceIcon key={name} name={name} />
               ))}
             </h2>
             <ul className={styles.list}>

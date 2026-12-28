@@ -394,7 +394,7 @@
  * Desktop: a wide card in the middle of the screen, its two options facing each other
  * left and right, split by a vertical line, and the arrow keys follow them.
  */
-@media (min-width: 64rem) {
+@media (min-width: 64rem) and (orientation: landscape) {
   .play {
     align-self: center;
     width: min(100%, var(--wide-max-width));
@@ -453,25 +453,6 @@
     transform: translate(-50%, -50%) translateX(-14px) scale(0.9);
   }
 
-  /* The finished screen: the two pairs side by side, the players in two columns. */
-  .pairs {
-    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
-    gap: var(--space-4);
-  }
-
-  .list {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .list li:nth-last-child(2):nth-child(odd) {
-    border-bottom: 0;
-  }
-
-  .list li:nth-child(odd) {
-    border-right: 1px solid var(--color-border);
-  }
-
   .actions {
     flex-direction: row;
     width: 100%;
@@ -493,5 +474,27 @@
   .or {
     transition: none;
     animation: none;
+  }
+}
+
+@media (min-width: 64rem) and (orientation: landscape),
+  (min-width: 44rem) and (orientation: portrait) {
+  /* The finished screen: the two pairs side by side, the players in two columns. */
+  .pairs {
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  .list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .list li:nth-last-child(2):nth-child(odd) {
+    border-bottom: 0;
+  }
+
+  .list li:nth-child(odd) {
+    border-right: 1px solid var(--color-border);
   }
 }

@@ -52,15 +52,15 @@
   transition: width 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-/* A phone keeps its height for the game itself; the scores show on desktop and at the end. */
-@media (max-width: 63.99rem) {
+/* A phone (or an upright tablet) keeps its height for the game itself; the scores show on desktop and at the end. */
+@media (max-width: 63.99rem), (orientation: portrait) {
   .desktopOnly {
     display: none;
   }
 }
 
 /* Desktop: bigger names and scores, readable from across the table. */
-@media (min-width: 64rem) {
+@media (min-width: 64rem) and (orientation: landscape) {
   .chip {
     min-height: 4rem;
     padding: var(--space-2) var(--space-4);
@@ -79,7 +79,7 @@
  * Desktop, beside the game: one row per player, the name on the left and the score on the
  * right, sized so that up to twelve players fit the screen's height without scrolling.
  */
-@media (min-width: 64rem) {
+@media (min-width: 64rem) and (orientation: landscape) {
   .side {
     grid-template-columns: minmax(0, 1fr);
     align-content: start;
@@ -103,5 +103,12 @@
 
   .side .score {
     font-size: var(--text-2xl);
+  }
+}
+
+/* An upright tablet is wide enough for six scores in a row. */
+@media (min-width: 44rem) and (orientation: portrait) {
+  .scores {
+    grid-template-columns: repeat(var(--tablet-columns), minmax(0, 1fr));
   }
 }

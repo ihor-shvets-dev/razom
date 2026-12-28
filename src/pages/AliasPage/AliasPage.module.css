@@ -704,7 +704,7 @@
 }
 
 /* Desktop. */
-@media (min-width: 64rem) {
+@media (min-width: 64rem) and (orientation: landscape) {
   /*
    * Between rounds (ready, review, winner): one centred column, the content in the
    * middle of the screen and the buttons under it.
@@ -806,5 +806,17 @@
 
   .word {
     --word-max: 3.25rem;
+  }
+}
+
+/* An upright tablet: the content between rounds in the middle, and a taller word card. */
+@media (min-width: 44rem) and (orientation: portrait) {
+  .scroll {
+    justify-content: center;
+  }
+
+  .card,
+  .deck {
+    --card-h: min(30rem, calc(var(--room, 24rem) - 2 * var(--zone) - 4rem));
   }
 }

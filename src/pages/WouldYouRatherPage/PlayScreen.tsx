@@ -15,6 +15,7 @@ import {
   type Side,
 } from '../../games/would-you-rather/wouldYouRather'
 import { playerColor } from '../../players/players'
+import { DESKTOP_SCREEN } from '../../layout/screens'
 import styles from './WouldYouRatherPage.module.css'
 
 /** How long the picked side glows before the next question. */
@@ -29,8 +30,8 @@ function sizeClass(text: string): string | undefined {
   return styles.sizeSm
 }
 
-/** From 64rem the options sit side by side, so the arrow keys follow them left and right. */
-const isWide = () => globalThis.matchMedia?.('(min-width: 64rem)').matches ?? false
+/** On a desktop screen the options sit side by side, so the arrow keys follow them left and right. */
+const isWide = () => globalThis.matchMedia?.(DESKTOP_SCREEN).matches ?? false
 
 interface PlayScreenProps {
   game: Game

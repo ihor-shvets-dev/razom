@@ -1,3 +1,8 @@
+/* The table's circles and a note about the list simply follow each other in the screen. */
+.intro {
+  display: contents;
+}
+
 .lead {
   margin: 0;
   color: var(--color-text-muted);
@@ -118,4 +123,19 @@
   font: inherit;
   font-weight: 800;
   cursor: pointer;
+}
+
+/* On a tablet the two sit side by side, which leaves more of the screen to the names. */
+@media (min-width: 44rem) and (orientation: portrait),
+  (min-width: 64rem) and (orientation: landscape) and (max-height: 47rem) and (pointer: coarse) {
+  .intro {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .circles {
+    flex: none;
+    margin: 0;
+  }
 }

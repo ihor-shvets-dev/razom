@@ -36,7 +36,7 @@
   font-size: var(--text-sm);
 }
 
-@media (min-width: 64rem) {
+@media (min-width: 64rem) and (orientation: landscape) {
   .section {
     padding: var(--space-4);
   }

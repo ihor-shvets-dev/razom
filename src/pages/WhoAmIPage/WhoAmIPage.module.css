@@ -167,7 +167,7 @@
  * Desktop: the card is the heart of the screen, with the stopwatch above it, the answers
  * under it and the scores in a column on the right.
  */
-@media (min-width: 64rem) {
+@media (min-width: 64rem) and (orientation: landscape) {
   .screen {
     width: 100%;
     max-width: var(--content-max-width);

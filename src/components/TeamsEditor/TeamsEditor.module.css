@@ -227,7 +227,7 @@
 }
 
 /* Desktop: how to split on the left, the teams on the right. */
-@media (min-width: 64rem) {
+@media (min-width: 64rem) and (orientation: landscape) {
   .columns {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);

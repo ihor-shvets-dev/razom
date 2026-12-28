@@ -5,7 +5,7 @@ const isCI = Boolean(process.env.CI)
 
 /**
  * End-to-end tests run against the production build (`vite preview`) on an emulated phone,
- * the way players mostly use the app, and again on a laptop-sized desktop browser, where the
+ * the way players mostly use the app, on an upright tablet, and again on a laptop-sized desktop browser, where the
  * laptop sits on the table as the shared screen.
  */
 export default defineConfig({
@@ -26,10 +26,17 @@ export default defineConfig({
     },
   },
   projects: [
-    { name: 'mobile', use: { ...devices['Pixel 7'] }, testIgnore: /desktop\.spec\.ts/ },
+    { name: 'mobile', use: { ...devices['Pixel 7'] }, testIgnore: /(desktop|tablet)\.spec\.ts/ },
+    {
+      name: 'tablet',
+      // An upright iPad Air in Safari: its screen less the browser's bars.
+      use: { ...devices['Desktop Chrome'], viewport: { width: 820, height: 1106 }, hasTouch: true },
+      testIgnore: /desktop\.spec\.ts/,
+    },
     {
       name: 'desktop',
       use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 } },
+      testIgnore: /tablet\.spec\.ts/,
     },
   ],
   webServer: {

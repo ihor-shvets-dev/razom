@@ -25,7 +25,7 @@
  * Desktop: one centred column of a comfortable width, never stretched across the screen.
  * The actions stay at the bottom, in the same column, side by side when there are two.
  */
-@media (min-width: 64rem) {
+@media (min-width: 64rem) and (orientation: landscape) {
   .screen {
     width: 100%;
     max-width: var(--content-max-width);

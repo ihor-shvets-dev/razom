@@ -37,7 +37,8 @@ export default defineConfig({
         start_url: '/',
         scope: '/',
         display: 'standalone',
-        orientation: 'portrait',
+        // Tablets turn freely; phones stay upright (see src/app/keepPhoneUpright.ts).
+        orientation: 'any',
         background_color: '#141210',
         theme_color: '#141210',
         icons: [

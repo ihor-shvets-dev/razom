@@ -1,6 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { App } from './app/App'
+import { keepPhoneUpright } from './app/keepPhoneUpright'
 import { unlockAudio } from './feedback/feedback'
 import './i18n'
 import './styles/global.css'
@@ -14,6 +15,7 @@ window.addEventListener('pointerdown', unlockAudio, { passive: true })
 window.addEventListener('keydown', unlockAudio, { passive: true })
 
 startAppUpdates()
+keepPhoneUpright()
 
 createRoot(rootElement).render(
   <StrictMode>

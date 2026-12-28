@@ -183,7 +183,7 @@ describe('GuessTheWordPage', () => {
     const original = window.matchMedia
     const matchMedia = (query: string): MediaQueryList => ({
       ...original(query),
-      matches: query.includes('orientation: landscape'),
+      matches: query.includes('max-height: 30rem'),
     })
     vi.stubGlobal('matchMedia', matchMedia)
     try {

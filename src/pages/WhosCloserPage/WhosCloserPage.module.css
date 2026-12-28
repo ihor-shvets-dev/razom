@@ -521,7 +521,7 @@
 }
 
 /* Desktop. */
-@media (min-width: 64rem) {
+@media (min-width: 64rem) and (orientation: landscape) {
   /* Sheets become a centred dialog: there is no thumb at the bottom edge of a laptop. */
   .backdrop {
     align-items: center;
@@ -664,5 +664,31 @@
   .footer > *,
   .footerRow > * {
     flex: 1;
+  }
+}
+
+/* A tablet: a tighter number line, so everyone's answers fit under or beside it. */
+@media (min-width: 44rem) and (orientation: portrait),
+  (min-width: 64rem) and (max-height: 47rem) and (orientation: landscape) and (pointer: coarse) {
+  .ruler {
+    height: 78px;
+  }
+
+  .revealSide .sectionTitle {
+    margin-top: 0;
+  }
+}
+
+@media (min-width: 44rem) and (orientation: portrait) {
+  .revealQuestion {
+    max-width: none;
+  }
+}
+
+/* On its side the tablet is short, and the page has its own margin under the buttons. */
+@media (min-width: 64rem) and (max-height: 47rem) and (orientation: landscape) and (pointer: coarse) {
+  .page:has(> .scores) {
+    row-gap: var(--space-2);
+    padding-block: var(--space-2) 0;
   }
 }

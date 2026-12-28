@@ -104,7 +104,7 @@
  * Desktop: one balanced block in the middle of the screen. The winner on the left,
  * the table and the buttons on the right.
  */
-@media (min-width: 64rem) {
+@media (min-width: 64rem) and (orientation: landscape) {
   .results {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);

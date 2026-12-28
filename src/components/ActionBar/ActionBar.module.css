@@ -15,7 +15,7 @@
   box-shadow: var(--shadow-card);
 }
 
-@media (min-width: 64rem) {
+@media (min-width: 64rem) and (orientation: landscape) {
   .bar {
     padding-top: var(--space-4);
   }

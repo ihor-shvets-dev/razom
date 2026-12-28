@@ -20,7 +20,7 @@
 /*
  * Phone: the whole page scrolls, header included, so nothing is fixed to the screen.
  */
-@media (max-width: 63.99rem) {
+@media (max-width: 63.99rem), (orientation: portrait) {
   .layout {
     padding-bottom: 0;
   }
@@ -44,8 +44,16 @@
  * reaching a little into the page. A bit more room above the header keeps the logo and the
  * settings button clear of it.
  */
-@media (display-mode: standalone) and (max-width: 63.99rem) {
+@media (display-mode: standalone) and (max-width: 63.99rem),
+  (display-mode: standalone) and (orientation: portrait) {
   .layout {
     padding-top: max(var(--space-3), env(safe-area-inset-top));
+  }
+}
+
+/* A tablet on its side is short: only a sliver of margin under the last button. */
+@media (min-width: 64rem) and (max-height: 47rem) and (orientation: landscape) and (pointer: coarse) {
+  .layout {
+    padding-bottom: max(var(--space-2), env(safe-area-inset-bottom));
   }
 }

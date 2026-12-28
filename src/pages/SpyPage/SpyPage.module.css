@@ -315,7 +315,7 @@
 }
 
 /* Desktop. */
-@media (min-width: 64rem) {
+@media (min-width: 64rem) and (orientation: landscape) {
   /* Sheets become a centred dialog: there is no thumb at the bottom edge of a laptop. */
   .backdrop {
     align-items: center;
@@ -364,6 +364,19 @@
     max-width: 30rem;
     margin-inline: auto;
     padding-block: var(--space-6);
+  }
+
+  .doneIntro {
+    margin-block: auto;
+  }
+}
+
+/* An upright tablet: the card is bigger and in the middle, like the summary after the deal. */
+@media (min-width: 44rem) and (orientation: portrait) {
+  .table {
+    width: 26rem;
+    height: 36rem;
+    margin-block: auto;
   }
 
   .doneIntro {

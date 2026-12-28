@@ -33,6 +33,7 @@ export function ScoreBoard({
 }: ScoreBoardProps) {
   const top = Math.max(0, ...players.map((player) => player.score))
   const columns = players.length <= 4 ? players.length : Math.ceil(players.length / 2)
+  const tabletColumns = players.length <= 6 ? players.length : columns
 
   return (
     <ol
@@ -40,7 +41,13 @@ export function ScoreBoard({
         .filter(Boolean)
         .join(' ')}
       aria-label={label}
-      style={{ '--columns': columns, '--count': players.length } as CSSProperties}
+      style={
+        {
+          '--columns': columns,
+          '--tablet-columns': tabletColumns,
+          '--count': players.length,
+        } as CSSProperties
+      }
     >
       {players.map((player, index) => (
         <li

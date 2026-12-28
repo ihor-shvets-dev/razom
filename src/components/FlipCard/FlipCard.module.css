@@ -82,7 +82,7 @@
   visibility: hidden;
 }
 
-@media (min-width: 64rem) {
+@media (min-width: 64rem) and (orientation: landscape) {
   .card {
     min-height: 0;
   }

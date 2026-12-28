@@ -100,7 +100,7 @@
 }
 
 /* Desktop has the room for taller tiles. */
-@media (min-width: 64rem) {
+@media (min-width: 64rem) and (orientation: landscape) {
   .tile {
     min-height: 3.5rem;
     padding-block: var(--space-2);

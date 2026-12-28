@@ -1,11 +1,11 @@
-import { useId, type InputHTMLAttributes, type TextareaHTMLAttributes } from 'react'
+import { useId, type InputHTMLAttributes, type ReactNode, type TextareaHTMLAttributes } from 'react'
 import styles from './TextField.module.css'
 
 interface BaseProps {
   label: string
   /** Hide the label visually when the screen already says what to type. */
   hideLabel?: boolean
-  hint?: string
+  hint?: ReactNode
 }
 
 type InputProps = BaseProps & { multiline?: false } & InputHTMLAttributes<HTMLInputElement>
@@ -21,9 +21,9 @@ export function TextField(props: InputProps | AreaProps) {
     </label>
   )
   const hint = props.hint && (
-    <p id={hintId} className={styles.hint}>
+    <div id={hintId} className={styles.hint}>
       {props.hint}
-    </p>
+    </div>
   )
 
   if (props.multiline) {

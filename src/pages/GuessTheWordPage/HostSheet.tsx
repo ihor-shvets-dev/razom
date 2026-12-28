@@ -55,7 +55,7 @@ export function HostSheet({ round, onOwnWord, onClose }: HostSheetProps) {
         </button>
         <div className={styles.actions}>
           <Button variant="secondary" onClick={onOwnWord}>
-            {t('guessTheWord.ownWord.title')}
+            {t('guessTheWord.ownWord')}
           </Button>
           <Button variant="secondary" onClick={onClose}>
             {t('guessTheWord.hostSheet.close')}

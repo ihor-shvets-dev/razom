@@ -6,7 +6,6 @@ import {
   type Category,
   type Game,
   type Question,
-  type Rounds,
   type Side,
 } from './wouldYouRather'
 
@@ -15,7 +14,7 @@ const GAME_KEY = 'razom.would-you-rather-game'
 
 export interface Settings {
   categories: Category[]
-  rounds: Rounds
+  rounds: number
   /** A new picking order on every question, instead of passing the phone round the table. */
   shuffleOrder: boolean
 }
@@ -95,7 +94,7 @@ const isQuestion = (value: unknown): value is Question =>
 /** A saved game is restored only if every field checks out; otherwise it is dropped. */
 function parseGame(value: unknown): Game | null {
   if (!isRecord(value)) return null
-  const { players, deck, index, answers, picks, orders } = value
+  const { players, deck, index, spare, answers, picks, orders } = value
   if (!Array.isArray(players) || players.length < 2) return null
   const seats = players.length
   const isOrder = (order: unknown) =>
@@ -106,9 +105,11 @@ function parseGame(value: unknown): Game | null {
     players.every((name) => typeof name === 'string') &&
     Array.isArray(deck) &&
     deck.every(isQuestion) &&
+    Array.isArray(spare) &&
+    spare.every(isQuestion) &&
     Array.isArray(answers) &&
     index === answers.length &&
-    answers.every((sides) => sides === null || (isSides(sides) && sides.length === seats)) &&
+    answers.every((sides) => isSides(sides) && sides.length === seats) &&
     isSides(picks) &&
     picks.length < seats &&
     Array.isArray(orders) &&

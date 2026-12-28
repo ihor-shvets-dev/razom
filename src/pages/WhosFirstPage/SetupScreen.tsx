@@ -7,6 +7,7 @@ import { GameArt } from '../../components/GameArt/GameArt'
 import { GameIntro } from '../../components/GameIntro/GameIntro'
 import { PlayerList } from '../../components/PlayerList/PlayerList'
 import { ScreenLayout } from '../../components/ScreenLayout/ScreenLayout'
+import { SettingsColumns } from '../../components/SettingsColumns/SettingsColumns'
 import { SettingsSection } from '../../components/SettingsSection/SettingsSection'
 import { StepHeader } from '../../components/StepHeader/StepHeader'
 import { TargetSetting } from '../../components/TargetSetting/TargetSetting'
@@ -137,9 +138,10 @@ function SettingsStep({ whosFirst, show, onEdit }: SettingsStepProps) {
   const letters = lettersFor(alphabet, true).sort((a, b) => a.localeCompare(b))
 
   return (
-    <div className={styles.settings}>
-      {show.showFirst && (
-        <div className={styles.settingsColumn}>
+    <SettingsColumns
+      show={show}
+      options={
+        <>
           <TargetSetting
             value={settings.target}
             onChange={(target) => whosFirst.updateSettings({ target })}
@@ -171,10 +173,9 @@ function SettingsStep({ whosFirst, show, onEdit }: SettingsStepProps) {
               })}
             </p>
           </SettingsSection>
-        </div>
-      )}
-
-      {show.showSecond && (
+        </>
+      }
+      categories={
         <CategoryPicker
           title={t('whosFirst.settings.groups')}
           items={GROUPS.map((group) => ({
@@ -188,7 +189,7 @@ function SettingsStep({ whosFirst, show, onEdit }: SettingsStepProps) {
             whosFirst.updateSettings({ groups })
           }}
         />
-      )}
-    </div>
+      }
+    />
   )
 }

@@ -61,8 +61,9 @@ describe('would you rather rules', () => {
 
   it('asks only as many questions as the game is set to', () => {
     expect(startGame(bank, ['food', 'travel'], THREE, 2, false, steady)?.deck).toHaveLength(2)
-    expect(isRounds(20)).toBe(true)
-    expect(isRounds(15)).toBe(false)
+    expect(isRounds(15)).toBe(true)
+    expect(isRounds(0)).toBe(false)
+    expect(isRounds(7.5)).toBe(false)
   })
 
   it('can put either option first', () => {
@@ -104,12 +105,28 @@ describe('would you rather rules', () => {
     expect(done.answers).toEqual([['b', 'a', 'b']])
   })
 
+  it('swaps a skipped question for another, without using up one of the game', () => {
+    const start = startGame(bank, ['food', 'travel'], THREE, 2, false, steady)
+    if (!start) throw new Error('no game')
+    const [first, second] = start.deck
+    // One pick was already in: the new question starts over from the first picker.
+    const game = skip(pick(start, 'a'))
+    expect(game).toMatchObject({ index: 0, picks: [], answers: [] })
+    expect(game.deck).toEqual([start.spare[0], second])
+    expect(turnPlayer(game)).toBe(0)
+    // The skipped one comes back only after everything else.
+    expect(skip(game).deck[0]).toEqual(first)
+
+    // Nothing to spare: it moves behind the questions left.
+    expect(skip({ ...start, spare: [] }).deck).toEqual([second, first])
+  })
+
   it('finishes early and drops a half-answered question', () => {
     const start = startGame(bank, ['food', 'travel'], THREE, 10, false, steady)
     if (!start) throw new Error('no game')
     const game = finish(pick(skip(start), 'a'))
     expect(isOver(game)).toBe(true)
-    expect(game.answers).toEqual([null])
+    expect(game.answers).toEqual([])
     expect(answeredCount(game)).toBe(0)
     expect(matches(game)).toEqual([])
     expect(playerMatches(game)).toEqual([])
@@ -119,12 +136,12 @@ describe('would you rather rules', () => {
     const game: Parameters<typeof matches>[0] = {
       players: [...THREE, 'Max'],
       deck: [],
+      spare: [],
       index: 0,
       picks: [],
       orders: [],
       answers: [
         ['a', 'a', 'b', 'b'],
-        null,
         ['a', 'a', 'b', 'a'],
         ['b', 'a', 'a', 'a'],
         ['a', 'a', 'b', 'b'],

@@ -16,11 +16,19 @@ const scores = () =>
     .getAllByRole('listitem')
     .map((item) => item.textContent)
 
+/** Leaves only the players' own words selected, on the categories step. */
+async function chooseOwnWords(user: Awaited<ReturnType<typeof openMenu>>['user']) {
+  await user.click(screen.getByRole('button', { name: 'Далі' }))
+  await user.click(screen.getByRole('button', { name: 'Зняти всі' }))
+  await user.click(screen.getByRole('button', { name: /Власні слова/ }))
+}
+
+/** Starts a game with `word` as the only one to guess. */
 async function playOwnWord(word: string) {
   const view = await openMenu()
-  await view.user.click(screen.getByRole('button', { name: /Загадати своє слово/ }))
-  await view.user.type(screen.getByLabelText('Слово'), word)
-  await view.user.click(screen.getByRole('button', { name: 'Грати з цим словом' }))
+  await chooseOwnWords(view.user)
+  await view.user.type(screen.getByRole('textbox', { name: 'Власні слова' }), word)
+  await view.user.click(screen.getByRole('button', { name: 'Почати гру' }))
   return view
 }
 
@@ -85,7 +93,7 @@ describe('GuessTheWordPage', () => {
     const { user } = await playOwnWord('кіт')
     expect(screen.queryByRole('button', { name: 'Категорії' })).not.toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: 'Ведучому' }))
-    await user.click(screen.getByRole('button', { name: 'Своє слово' }))
+    await user.click(screen.getByRole('button', { name: 'Власне слово' }))
     await user.type(screen.getByLabelText('Слово'), 'мама')
     await user.click(screen.getByRole('button', { name: 'Грати з цим словом' }))
     expect(screen.getByText(/Літер:/)).toHaveTextContent('Літер: 4')
@@ -119,7 +127,7 @@ describe('GuessTheWordPage', () => {
   it('ends on the winner once someone reaches the points to win', async () => {
     const { user } = await openMenu()
     await user.click(screen.getByRole('button', { name: 'Менше: Бали для перемоги' }))
-    expect(screen.getByText('9')).toBeInTheDocument()
+    expect(screen.getByRole('textbox', { name: 'Бали для перемоги' })).toHaveValue('9')
     await user.click(screen.getByRole('button', { name: '5' }))
     await user.click(screen.getByRole('button', { name: 'Далі' }))
     await user.click(screen.getByRole('button', { name: 'Почати гру' }))
@@ -140,12 +148,28 @@ describe('GuessTheWordPage', () => {
 
     renderRoute('/games/guess-the-word')
     expect(screen.getByText(/Категорія:/)).toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: /Загадати своє слово/ })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Нова гра' })).not.toBeInTheDocument()
   })
 
-  it('rejects own words that are too short or have other characters', async () => {
+  it('plays the listed own words, once every one of them can be guessed', async () => {
     const { user } = await openMenu()
-    await user.click(screen.getByRole('button', { name: /Загадати своє слово/ }))
+    await chooseOwnWords(user)
+    expect(screen.getByRole('alert')).toHaveTextContent('Напишіть власні слова')
+    expect(screen.getByRole('button', { name: 'Почати гру' })).toBeDisabled()
+
+    const field = screen.getByRole('textbox', { name: 'Власні слова' })
+    await user.type(field, 'бабуся, я, к2')
+    expect(screen.getByRole('alert')).toHaveTextContent('Не вийде загадати: я, к2.')
+    await user.clear(field)
+    await user.type(field, 'бабуся{Enter}')
+    await user.click(screen.getByRole('button', { name: 'Почати гру' }))
+    expect(screen.getByText(/Категорія:/)).toHaveTextContent('Категорія: Власні слова · Літер: 6')
+  })
+
+  it('rejects a host word that is too short or has other characters', async () => {
+    const { user } = await playOwnWord('кіт')
+    await user.click(screen.getByRole('button', { name: 'Ведучому' }))
+    await user.click(screen.getByRole('button', { name: 'Власне слово' }))
     await user.type(screen.getByLabelText('Слово'), 'я')
     await user.click(screen.getByRole('button', { name: 'Грати з цим словом' }))
     expect(screen.getByRole('alert')).toHaveTextContent('Введіть слово щонайменше з двох літер.')

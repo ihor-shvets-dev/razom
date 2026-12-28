@@ -8,6 +8,7 @@ import {
   hiddenLetters,
   letterCount,
   normalize,
+  sortOwnWords,
   startRound,
   type Alphabet,
   type WordBank,
@@ -76,6 +77,24 @@ describe('guess the word', () => {
       expect(drawn.round.theme).toBe('food')
     }
     expect(drawFromThemes({}, [], bank, () => 0).decks.all).toBeDefined()
+  })
+
+  it('mixes in own words, and leaves them out when there are none', () => {
+    const own = { ...bank, own: ['Granny'] }
+    expect(drawFromThemes({}, ['own'], own, () => 0).round).toMatchObject({
+      word: 'GRANNY',
+      theme: 'own',
+    })
+    // Every word is equally likely: the last roll lands on the last theme's only word.
+    expect(drawFromThemes({}, ['animals', 'own'], own, () => 0.99).round.theme).toBe('own')
+    expect(drawFromThemes({}, ['own'], bank, () => 0).round.theme).not.toBe('own')
+  })
+
+  it('tells own words that can be guessed from ones that can not', () => {
+    expect(sortOwnWords('granny, r2d2, x\nour cat', alphabet)).toEqual({
+      good: ['granny', 'our cat'],
+      bad: ['r2d2', 'x'],
+    })
   })
 
   it('checks words players type in', () => {

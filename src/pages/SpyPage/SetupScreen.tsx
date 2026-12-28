@@ -7,9 +7,11 @@ import { GameIntro } from '../../components/GameIntro/GameIntro'
 import { ModePicker } from '../../components/ModePicker/ModePicker'
 import { PlayerList } from '../../components/PlayerList/PlayerList'
 import { ScreenLayout } from '../../components/ScreenLayout/ScreenLayout'
+import { SettingsColumns } from '../../components/SettingsColumns/SettingsColumns'
 import { SettingsSection } from '../../components/SettingsSection/SettingsSection'
 import { StepHeader } from '../../components/StepHeader/StepHeader'
 import { Stepper } from '../../components/Stepper/Stepper'
+import { Toggle } from '../../components/Toggle/Toggle'
 import { useSplitSettings } from '../../hooks/useSplitSettings'
 import type { PlayersError } from '../../players/players'
 import { CATEGORY_EMOJI, LOCATION_CATEGORIES } from '../../games/spy/locations/bank'
@@ -96,11 +98,12 @@ export function SetupScreen(props: SetupScreenProps) {
 
   const empty = locationPool(settings.categories).length === 0
   const spyLimit = maxSpies(settings.players)
-  const { showFirst, showSecond } = split
+  const { showSecond } = split
   const onCategories = split.separate && showSecond
 
   return (
     <ScreenLayout
+      width="wide"
       header={
         <StepHeader
           title={onCategories ? t('ui.categories') : t('ui.settings')}
@@ -122,33 +125,45 @@ export function SetupScreen(props: SetupScreenProps) {
         </>
       }
     >
-      {showFirst && (
-        <SettingsSection
-          title={t('spy.spies')}
-          hint={spyLimit === 1 ? t('spy.spiesOnlyOne') : t('spy.spiesMax', { max: spyLimit })}
-        >
-          <Stepper
-            label={t('spy.spies')}
-            value={settings.spies}
-            min={1}
-            max={spyLimit}
-            onChange={(spies) => onChange({ ...settings, spies })}
+      <SettingsColumns
+        show={split}
+        options={
+          <>
+            <SettingsSection
+              title={t('spy.spies')}
+              hint={spyLimit === 1 ? t('spy.spiesOnlyOne') : t('spy.spiesMax', { max: spyLimit })}
+            >
+              <Stepper
+                label={t('spy.spies')}
+                value={settings.spies}
+                min={1}
+                max={spyLimit}
+                onChange={(spies) => onChange({ ...settings, spies })}
+              />
+            </SettingsSection>
+            <SettingsSection title={t('ui.rules')}>
+              <Toggle
+                label={t('ui.shuffle.label')}
+                note={settings.shuffleOrder ? t('ui.shuffle.on') : t('ui.shuffle.off')}
+                checked={settings.shuffleOrder}
+                onChange={(shuffleOrder) => onChange({ ...settings, shuffleOrder })}
+              />
+            </SettingsSection>
+          </>
+        }
+        categories={
+          <CategoryPicker
+            title={t('spy.categoriesTitle')}
+            items={LOCATION_CATEGORIES.map((category) => ({
+              id: category,
+              name: t(`spy.categories.${category}`),
+              emoji: CATEGORY_EMOJI[category],
+            }))}
+            selected={settings.categories}
+            onChange={(categories) => onChange({ ...settings, categories })}
           />
-        </SettingsSection>
-      )}
-
-      {showSecond && (
-        <CategoryPicker
-          title={t('spy.categoriesTitle')}
-          items={LOCATION_CATEGORIES.map((category) => ({
-            id: category,
-            name: t(`spy.categories.${category}`),
-            emoji: CATEGORY_EMOJI[category],
-          }))}
-          selected={settings.categories}
-          onChange={(categories) => onChange({ ...settings, categories })}
-        />
-      )}
+        }
+      />
     </ScreenLayout>
   )
 }

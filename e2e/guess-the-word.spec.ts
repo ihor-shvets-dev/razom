@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { toSecondSettingsStep } from './steps.ts'
 
 test('guess the word: the host hides a word, a player guesses it and wins', async ({ page }) => {
   await page.goto('/games/guess-the-word')
@@ -10,10 +11,12 @@ test('guess the word: the host hides a word, a player guesses it and wins', asyn
   await page.getByRole('button', { name: 'Далі' }).click()
   await expect(page.getByRole('heading', { level: 1, name: 'Налаштування гри' })).toBeVisible()
 
-  // The host types a secret word.
-  await page.getByRole('button', { name: /Загадати своє слово/ }).click()
-  await page.getByRole('textbox', { name: 'Слово' }).fill('мама')
-  await page.getByRole('button', { name: 'Грати з цим словом' }).click()
+  // The players' own words are a category like any other.
+  await toSecondSettingsStep(page)
+  await page.getByRole('button', { name: 'Зняти всі' }).click()
+  await page.getByRole('button', { name: /Власні слова/ }).click()
+  await page.getByRole('textbox', { name: 'Власні слова' }).fill('мама')
+  await page.getByRole('button', { name: 'Почати гру' }).click()
 
   // A wrong letter counts as a miss and is disabled.
   await page.getByRole('button', { name: 'Б', exact: true }).click()

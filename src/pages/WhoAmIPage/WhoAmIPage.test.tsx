@@ -102,9 +102,9 @@ describe('WhoAmIPage', () => {
     await user.click(screen.getByRole('button', { name: 'Почати гру' }))
     expect(screen.getByRole('alert')).toHaveTextContent('Оберіть хоча б одну категорію.')
 
-    await user.click(screen.getByRole('button', { name: /Свої слова/ }))
+    await user.click(screen.getByRole('button', { name: /Власні слова/ }))
     await user.click(screen.getByRole('button', { name: 'Почати гру' }))
-    expect(screen.getByRole('alert')).toHaveTextContent('Додайте свої слова')
+    expect(screen.getByRole('alert')).toHaveTextContent('Додайте власні слова')
   })
 
   it('stops the stopwatch while the round is paused', async () => {

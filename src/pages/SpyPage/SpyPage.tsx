@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { usePlayers } from '../../components/PlayerList/usePlayers'
+import { secureRandom } from '../../games/shared/secureRandom'
+import { shuffle } from '../../games/shared/shuffle'
 import {
   allDealt,
   deal,
@@ -45,7 +47,8 @@ export function SpyPage() {
     setError(playersError)
     if (playersError) return setStep('players')
     const dealt = deal(settings)
-    if (dealt) setRound(startRound(dealt, names))
+    if (dealt)
+      setRound(startRound(dealt, settings.shuffleOrder ? shuffle(names, secureRandom) : names))
   }
   const goToStep = (next: SetupStep) => {
     const playersError = next === 'settings' ? checkPlayers(names, MAX_PLAYERS) : null

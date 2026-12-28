@@ -65,13 +65,6 @@
   color: var(--color-accent);
 }
 
-.settings,
-.settingsColumn {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-}
-
 /* The letters in play, as a preview: only desktop has the room, a phone names the hard ones. */
 .letters {
   display: none;
@@ -401,18 +394,6 @@
     max-width: 34rem;
     padding: var(--space-6);
     border-radius: var(--radius-lg);
-  }
-
-  /* Settings: the target and the letters on the left, the category groups beside them. */
-  .settings {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
-    align-items: start;
-    gap: var(--space-6);
-  }
-
-  .settingsColumn {
-    gap: var(--space-6);
   }
 
   /*

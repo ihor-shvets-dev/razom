@@ -13,24 +13,27 @@ test('would you rather: everyone picks, then see who answered alike', async ({ p
     await page.getByRole('textbox', { name: `Ім’я гравця ${index + 1}` }).fill(name)
   }
   await page.getByRole('button', { name: 'Далі' }).click()
-  await page.getByRole('button', { name: '10', exact: true }).click()
+  await page.getByRole('textbox', { name: 'Скільки питань' }).fill('4')
   await toSecondSettingsStep(page)
   await page.getByRole('button', { name: 'Почати' }).click()
 
-  // Оля and Петро always take the first option, Іра the second. The third question is skipped.
+  // Оля and Петро always take the first option, Іра the second. A skipped question
+  // is swapped for another one and doesn't count.
   const heading = page.getByRole('heading', { level: 1 })
   const done = page.getByRole('heading', { level: 1, name: 'Хто з ким схожий' })
-  for (let question = 1; question <= 10; question++) {
+  for (let question = 1; question <= 4; question++) {
     if (question === 3) {
+      const card = page.locator('button[class*="halfA"]')
+      const before = await card.textContent()
       await page.getByRole('button', { name: 'Пропустити' }).click()
-      continue
+      await expect(card).not.toHaveText(before ?? '')
     }
     for (let seat = 0; seat < PLAYERS.length; seat++) {
       const player = PLAYERS[(question - 1 + seat) % PLAYERS.length] ?? ''
       await expect(heading).toContainText(player)
       const side = player === 'Іра' ? 'halfB' : 'halfA'
       await page.locator(`button[class*="${side}"]`).click()
-      if (question === 10 && seat === PLAYERS.length - 1) await expect(done).toBeVisible()
+      if (question === 4 && seat === PLAYERS.length - 1) await expect(done).toBeVisible()
       else await expect(heading).not.toContainText(player)
     }
   }

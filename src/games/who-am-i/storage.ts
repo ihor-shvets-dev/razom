@@ -1,15 +1,7 @@
 import { MAX_NAME_LENGTH, MAX_PLAYERS } from '../../players/players'
+import { MAX_OWN_WORD_LENGTH, MAX_OWN_WORDS_LENGTH } from '../shared/ownWords'
 import { readTarget } from '../shared/target'
-import {
-  defaultSettings,
-  isOver,
-  MAX_CUSTOM_LENGTH,
-  MAX_WORD_LENGTH,
-  TOPICS,
-  type Match,
-  type Settings,
-  type Turn,
-} from './whoAmI'
+import { defaultSettings, isOver, TOPICS, type Match, type Settings, type Turn } from './whoAmI'
 
 const STORAGE_KEY = 'razom.who-am-i'
 
@@ -38,7 +30,7 @@ function readSettings(value: unknown): Settings {
     topics: Array.isArray(value.topics)
       ? TOPICS.filter((topic) => saved.includes(topic))
       : defaultSettings.topics,
-    custom: text(value.custom, MAX_CUSTOM_LENGTH),
+    custom: text(value.custom, MAX_OWN_WORDS_LENGTH),
     target: readTarget(value.target, defaultSettings.target),
     shuffleOrder:
       typeof value.shuffleOrder === 'boolean' ? value.shuffleOrder : defaultSettings.shuffleOrder,
@@ -50,7 +42,7 @@ function readTurn(value: unknown, players: number): Turn | null {
   if (typeof value.word !== 'string' || typeof value.guessed !== 'boolean') return null
   if (!isCount(value.ms)) return null
   const { player, guessed, ms } = value
-  return { player, word: text(value.word, MAX_WORD_LENGTH), guessed, ms }
+  return { player, word: text(value.word, MAX_OWN_WORD_LENGTH), guessed, ms }
 }
 
 /** A lap's order must name every player exactly once. */

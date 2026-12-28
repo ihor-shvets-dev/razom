@@ -6,6 +6,7 @@
  * Pure functions over plain state, no React, so the rules can be reused in the
  * mobile app. Randomness is injected for deterministic tests.
  */
+import { parseOwnWords } from '../shared/ownWords'
 import { shuffle, type RandomSource } from '../shared/shuffle'
 
 export const THEMES = [
@@ -21,6 +22,8 @@ export const THEMES = [
   'space',
 ] as const
 export type ThemeId = (typeof THEMES)[number]
+/** Where a word comes from: one of the app's themes, or the players' own words. */
+export type Theme = ThemeId | 'own'
 
 export const THEME_EMOJI: Readonly<Record<ThemeId, string>> = {
   animals: '🐘',
@@ -35,10 +38,11 @@ export const THEME_EMOJI: Readonly<Record<ThemeId, string>> = {
   space: '🚀',
 }
 
-export type WordBank = Readonly<Record<ThemeId, readonly string[]>>
+/** The words of every theme, plus the ones the players typed in, if any. */
+export type WordBank = Readonly<Record<ThemeId, readonly string[]> & { own?: readonly string[] }>
 
 /** A theme to draw from, or `null` for a random word from any theme. */
-export type ThemeChoice = ThemeId | null
+export type ThemeChoice = Theme | null
 
 /** The letters a word can use and how the on-screen keyboard lays them out. */
 export interface Alphabet {
@@ -53,8 +57,7 @@ export const MAX_OWN_LENGTH = 30
 export interface Round {
   /** The word in capitals, as shown on the board. */
   word: string
-  /** Where the word came from; `own` means a player typed it in. */
-  theme: ThemeId | 'own'
+  theme: Theme
   guessed: string[]
   wrong: string[]
   over: boolean
@@ -63,7 +66,7 @@ export interface Round {
 }
 
 /** Words not yet drawn for each theme choice (`all` for random), so nothing repeats too soon. */
-export type Decks = Partial<Record<ThemeId | 'all', { word: string; theme: ThemeId }[]>>
+export type Decks = Partial<Record<Theme | 'all', { word: string; theme: Theme }[]>>
 
 const APOSTROPHES = /[’ʼ'`‘]/g
 
@@ -94,7 +97,7 @@ export function drawWord(
 ): { round: Round; decks: Decks } {
   const key = choice ?? 'all'
   const pool = (choice ? [choice] : THEMES).flatMap((theme) =>
-    bank[theme].map((word) => ({ word, theme })),
+    (bank[theme] ?? []).map((word) => ({ word, theme })),
   )
   const allowed = new Set(pool.map((entry) => `${entry.theme}:${entry.word}`))
   let deck = (decks[key] ?? []).filter((entry) => allowed.has(`${entry.theme}:${entry.word}`))
@@ -107,20 +110,26 @@ export function drawWord(
 
 /**
  * Draws the next word from the chosen themes, every word equally likely.
- * No themes, or all of them, means any word.
+ * No themes, or all of the app's, means any word from the app. Own words can run out
+ * when the language changes, since they no longer fit the keyboard: then they are left out.
  */
 export function drawFromThemes(
   decks: Decks,
-  themes: readonly ThemeId[],
+  themes: readonly Theme[],
   bank: WordBank,
   random: RandomSource = Math.random,
 ): { round: Round; decks: Decks } {
-  if (themes.length === 0 || THEMES.every((theme) => themes.includes(theme))) {
+  const size = (theme: Theme) => bank[theme]?.length ?? 0
+  const filled = themes.filter((theme) => size(theme) > 0)
+  if (
+    filled.length === 0 ||
+    (!filled.includes('own') && THEMES.every((theme) => filled.includes(theme)))
+  ) {
     return drawWord(decks, null, bank, random)
   }
-  const total = themes.reduce((sum, theme) => sum + bank[theme].length, 0)
+  const total = filled.reduce((sum, theme) => sum + size(theme), 0)
   let pick = random() * total
-  const theme = themes.find((candidate) => (pick -= bank[candidate].length) < 0) ?? themes[0]
+  const theme = filled.find((candidate) => (pick -= size(candidate)) < 0) ?? filled[0]
   return drawWord(decks, theme ?? null, bank, random)
 }
 
@@ -164,4 +173,12 @@ export function checkOwnWord(input: string, alphabet: Alphabet): OwnWordError | 
   const allowed = (char: string) =>
     isLetter(alphabet, char) || char === ' ' || char === '-' || char === 'ʼ'
   return chars.every(allowed) ? null : 'badCharacters'
+}
+
+/** The players' own words, split into the ones that can be guessed and the ones that can't. */
+export function sortOwnWords(text: string, alphabet: Alphabet): { good: string[]; bad: string[] } {
+  const words = parseOwnWords(text)
+  const fits = (word: string) =>
+    word.length <= MAX_OWN_LENGTH && checkOwnWord(word, alphabet) === null
+  return { good: words.filter(fits), bad: words.filter((word) => !fits(word)) }
 }

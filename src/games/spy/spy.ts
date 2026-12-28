@@ -25,6 +25,8 @@ export interface SpySettings {
   players: number
   spies: number
   categories: LocationCategory[]
+  /** Deal the cards in a new order every round, not down the player list. */
+  shuffleOrder: boolean
 }
 
 export const defaultSettings: SpySettings = {
@@ -32,6 +34,7 @@ export const defaultSettings: SpySettings = {
   players: 6,
   spies: 1,
   categories: ['classic'],
+  shuffleOrder: false,
 }
 
 /** Spies must stay a minority: at most (players - 1) / 2, and always at least one. */
@@ -46,7 +49,7 @@ export function normalizeSettings(settings: SpySettings): SpySettings {
   const categories = LOCATION_CATEGORIES.filter((category) =>
     settings.categories.includes(category),
   )
-  return { mode: settings.mode, players, spies, categories }
+  return { ...settings, players, spies, categories }
 }
 
 export function toggleCategory(settings: SpySettings, category: LocationCategory): SpySettings {

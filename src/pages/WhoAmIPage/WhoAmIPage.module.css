@@ -163,26 +163,11 @@
   font-weight: 900;
 }
 
-/* Settings: the target, then the categories; side by side on desktop. */
-.settings,
-.settingsColumn {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-}
-
 /*
  * Desktop: the card is the heart of the screen, with the stopwatch above it, the answers
  * under it and the scores in a column on the right.
  */
 @media (min-width: 64rem) {
-  .settings {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
-    align-items: start;
-    gap: var(--space-6);
-  }
-
   .screen {
     width: 100%;
     max-width: var(--content-max-width);

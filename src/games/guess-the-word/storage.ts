@@ -1,6 +1,7 @@
 import { parseScoreboard, type ScoredPlayer } from '../../players/scoring'
+import { MAX_OWN_WORDS_LENGTH } from '../shared/ownWords'
 import { readTarget } from '../shared/target'
-import { MIN_PLAYERS, THEMES, type Decks, type Round, type ThemeId } from './guessTheWord'
+import { MIN_PLAYERS, THEMES, type Decks, type Round, type Theme } from './guessTheWord'
 
 const STORAGE_KEY = 'razom.guess-the-word'
 
@@ -9,7 +10,9 @@ const STORAGE_KEY = 'razom.guess-the-word'
  * scores and the word on the table with the letters tried so far.
  */
 export interface Saved {
-  themes: ThemeId[]
+  themes: Theme[]
+  /** The players' own words, as typed. */
+  ownWords: string
   /** Points to win. */
   target: number
   decks: Decks
@@ -23,6 +26,7 @@ export interface Saved {
 
 export const freshSave: Saved = {
   themes: [...THEMES],
+  ownWords: '',
   target: 10,
   decks: {},
   players: null,
@@ -30,8 +34,10 @@ export const freshSave: Saved = {
   round: null,
 }
 
-function isTheme(value: unknown): value is ThemeId {
-  return THEMES.includes(value as ThemeId)
+const ALL_THEMES: readonly Theme[] = [...THEMES, 'own']
+
+function isTheme(value: unknown): value is Theme {
+  return ALL_THEMES.includes(value as Theme)
 }
 
 const isStringArray = (value: unknown): value is string[] =>
@@ -42,7 +48,7 @@ function parseRound(value: unknown): Round | null {
   const { word, theme, guessed, wrong, over, whole } = value as Record<string, unknown>
   const valid =
     typeof word === 'string' &&
-    (theme === 'own' || isTheme(theme)) &&
+    isTheme(theme) &&
     isStringArray(guessed) &&
     isStringArray(wrong) &&
     typeof over === 'boolean' &&
@@ -75,8 +81,10 @@ export function loadGuessTheWord(
     const players = record.over === true ? null : parseScoreboard(record.players, MIN_PLAYERS)
     return {
       themes: Array.isArray(record.themes)
-        ? THEMES.filter((theme) => (record.themes as unknown[]).includes(theme))
+        ? ALL_THEMES.filter((theme) => (record.themes as unknown[]).includes(theme))
         : [...THEMES],
+      ownWords:
+        typeof record.ownWords === 'string' ? record.ownWords.slice(0, MAX_OWN_WORDS_LENGTH) : '',
       target: readTarget(record.target, freshSave.target),
       decks,
       players,

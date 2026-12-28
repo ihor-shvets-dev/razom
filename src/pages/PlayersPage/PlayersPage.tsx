@@ -114,6 +114,7 @@ function PlayerCount({ roster }: { roster: Roster }) {
           value={count}
           min={2}
           max={MAX_PLAYERS}
+          typable={false}
           onChange={setCount}
         />
       )}

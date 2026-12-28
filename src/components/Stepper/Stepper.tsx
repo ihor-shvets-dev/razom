@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Icon } from '../Icon/Icon'
 import styles from './Stepper.module.css'
@@ -11,11 +12,11 @@ interface StepperProps {
   onChange: (value: number) => void
   /** Quick picks shown under the stepper. */
   presets?: readonly number[]
-  /** How to show the value, e.g. "60 s". */
-  format?: (value: number) => string
+  /** Off when a half-typed number would already change something, like cutting a list. */
+  typable?: boolean
 }
 
-/** A number picked with − and + buttons, plus optional quick picks. */
+/** A number picked with − and +, typed in after a tap on it, or taken from quick picks. */
 export function Stepper({
   label,
   value,
@@ -23,10 +24,17 @@ export function Stepper({
   max,
   onChange,
   presets,
-  format = String,
+  typable = true,
 }: StepperProps) {
   const { t } = useTranslation()
+  /** What is being typed, which may be empty or out of range until the field is left. */
+  const [draft, setDraft] = useState<string | null>(null)
   const set = (next: number) => onChange(Math.min(max, Math.max(min, next)))
+  const type = (text: string) => {
+    const digits = text.replace(/\D/g, '')
+    setDraft(digits)
+    if (digits) set(Number(digits))
+  }
 
   return (
     <div className={styles.stepper}>
@@ -40,9 +48,25 @@ export function Stepper({
         >
           <Icon name="minus" />
         </button>
-        <output className={styles.value} aria-label={label} aria-live="polite">
-          {format(value)}
-        </output>
+        {typable ? (
+          <input
+            className={styles.value}
+            aria-label={label}
+            inputMode="numeric"
+            enterKeyHint="done"
+            autoComplete="off"
+            maxLength={String(max).length}
+            value={draft ?? value}
+            onFocus={(event) => event.currentTarget.select()}
+            onChange={(event) => type(event.target.value)}
+            onKeyDown={(event) => event.key === 'Enter' && event.currentTarget.blur()}
+            onBlur={() => setDraft(null)}
+          />
+        ) : (
+          <output className={styles.value} aria-label={label} aria-live="polite">
+            {value}
+          </output>
+        )}
         <button
           type="button"
           className={styles.button}
@@ -63,7 +87,7 @@ export function Stepper({
               aria-pressed={preset === value}
               onClick={() => set(preset)}
             >
-              {format(preset)}
+              {preset}
             </button>
           ))}
         </fieldset>

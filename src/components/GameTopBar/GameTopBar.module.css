@@ -33,7 +33,7 @@
 }
 
 /* Desktop: a bigger heading for a screen read from across the table. */
-@media (min-width: 64rem) {
+@media (min-width: 64rem) and (orientation: landscape) {
   .title {
     font-size: var(--text-2xl);
   }

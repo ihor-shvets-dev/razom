@@ -120,10 +120,36 @@
  * a card and its scores) uses the page width; tile pickers sit in between. Sizes are in rem,
  * so they grow with the root font on big screens (see global.css).
  */
-@media (min-width: 64rem) {
+@media (min-width: 64rem) and (orientation: landscape) {
   :root {
     --content-max-width: 38rem;
     --wide-max-width: 64rem;
     --page-max-width: 72rem;
+  }
+}
+
+/* An upright tablet: one column like a phone, a little wider (its root size grows, too). */
+@media (min-width: 44rem) and (orientation: portrait) {
+  :root {
+    --content-max-width: 39rem;
+  }
+}
+
+/*
+ * A tablet on its side is short, and its browser's bars leave even less: tighter spacing keeps
+ * a screen's buttons in view, and tap targets keep their size though the text is smaller.
+ */
+@media (min-width: 64rem) and (orientation: landscape) and (pointer: coarse) {
+  :root {
+    --tap-target: max(2.75rem, 44px);
+  }
+}
+
+@media (min-width: 64rem) and (max-height: 47rem) and (orientation: landscape) and (pointer: coarse) {
+  :root {
+    --space-4: 0.75rem;
+    --space-6: 1rem;
+    --space-8: 1.25rem;
+    --space-12: 2rem;
   }
 }

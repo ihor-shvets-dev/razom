@@ -102,7 +102,7 @@
 }
 
 /* Desktop: a centred dialog, as there is no thumb at the bottom edge of a laptop. */
-@media (min-width: 64rem) {
+@media (min-width: 64rem) and (orientation: landscape) {
   .backdrop {
     align-items: center;
   }

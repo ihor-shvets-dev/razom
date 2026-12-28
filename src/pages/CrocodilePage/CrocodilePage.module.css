@@ -84,7 +84,7 @@
  * Desktop: the top bar runs across; the card is the heart of the screen, with the answer
  * buttons centred under it, and the scores and word level in a column on the right.
  */
-@media (min-width: 64rem) {
+@media (min-width: 64rem) and (orientation: landscape) {
   .page {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(15rem, 19rem);

@@ -25,28 +25,39 @@ html {
  * browser's bars leave: a little smaller in a short laptop window (screens are about 51rem
  * tall there), bigger on a monitor or a TV, which is read from further away (54rem).
  */
-@media (min-width: 64rem) {
+@media (min-width: 64rem) and (orientation: landscape) {
   html {
     font-size: clamp(87.5%, 100vh / 51, 100%);
   }
 }
 
-@media (min-width: 85rem) and (min-height: 54rem) {
+@media (min-width: 85rem) and (min-height: 54rem) and (orientation: landscape) {
   html {
     --max-scale: 112.5%;
     font-size: clamp(100%, 100vh / 54, var(--max-scale));
   }
 }
 
-@media (min-width: 110rem) {
+@media (min-width: 110rem) and (orientation: landscape) {
   html {
     --max-scale: 125%;
   }
 }
 
-@media (min-width: 150rem) {
+@media (min-width: 150rem) and (orientation: landscape) {
   html {
     --max-scale: 150%;
+  }
+}
+
+/*
+ * An upright tablet shows the phone's one column, scaled up to its width: bigger text, cards
+ * and buttons rather than wide empty margins. The column is
+ * 39rem wide and the tallest screens about 61rem.
+ */
+@media (min-width: 44rem) and (orientation: portrait) {
+  html {
+    font-size: clamp(100%, min(100vw / 42, 100vh / 61), 140%);
   }
 }
 

@@ -74,7 +74,7 @@
 }
 
 /* Desktop: four cards to a row, so the picture sits above the name and the text gets the width. */
-@media (min-width: 64rem) {
+@media (min-width: 64rem) and (orientation: landscape) {
   .card {
     flex-direction: column;
     gap: var(--space-3);
@@ -84,5 +84,17 @@
     place-items: center start;
     width: auto;
     padding-left: var(--space-1);
+  }
+}
+
+/* An upright tablet: two cards to a row, so the picture gives some width to the text. */
+@media (min-width: 44rem) and (orientation: portrait) {
+  .card {
+    gap: var(--space-3);
+    padding: var(--space-3);
+  }
+
+  .art {
+    width: 3.75rem;
   }
 }

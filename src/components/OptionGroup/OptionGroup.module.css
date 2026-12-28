@@ -69,7 +69,7 @@
 }
 
 /* Several cards in a row on a phone: tighter, so a long example word still fits. */
-@media (max-width: 63.99rem) {
+@media (max-width: 63.99rem), (orientation: portrait) {
   .cards.grid .option {
     justify-content: flex-start;
     padding: var(--space-2);

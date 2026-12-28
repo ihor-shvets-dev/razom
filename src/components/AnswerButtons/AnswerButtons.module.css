@@ -25,7 +25,7 @@
   background: var(--color-surface-raised);
 }
 
-@media (min-width: 64rem) {
+@media (min-width: 64rem) and (orientation: landscape) {
   .answers {
     width: 100%;
     max-width: 40rem;

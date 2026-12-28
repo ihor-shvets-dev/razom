@@ -6,7 +6,7 @@
   padding: var(--space-2) 0;
 }
 
-@media (min-width: 64rem) {
+@media (min-width: 64rem) and (orientation: landscape) {
   .header {
     padding-block: var(--space-4);
   }
@@ -30,4 +30,11 @@
   display: flex;
   align-items: center;
   gap: var(--space-2);
+}
+
+/* A tablet on its side is short, so the header gives its margins to the screen. */
+@media (min-width: 64rem) and (max-height: 47rem) and (orientation: landscape) and (pointer: coarse) {
+  .header {
+    padding-block: var(--space-2);
+  }
 }

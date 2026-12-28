@@ -46,7 +46,7 @@
 }
 
 /* Shorter on a laptop, so settings with a long list of categories still fit the screen. */
-@media (min-width: 64rem) {
+@media (min-width: 64rem) and (orientation: landscape) {
   .area {
     min-height: 4rem;
     height: 4rem;

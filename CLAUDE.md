@@ -61,7 +61,7 @@ npm run build        # production build with service worker
   44px (`--tap-target`). On a phone the whole page scrolls, header included, without
   bouncing, and a screen's main buttons sit in an `ActionBar` at the very bottom,
   after the content (never floating over it).
-- **Desktop is balanced and centred.** From `64rem` wide, screens stay centred at a
+- **Desktop is balanced and centred.** From `64rem` wide in landscape, screens stay centred at a
   comfortable width (`--content-max-width`, `--wide-max-width`, `--page-max-width`), never
   stretched edge to edge. One column when the content fits; two only when they are real
   halves (a game and its `ScoreBoard side`, a winner and the table, settings on the left and
@@ -69,8 +69,13 @@ npm run build        # production build with service worker
   fit 1440×790 (a MacBook Air browser window) without scrolling; the root font size in
   `global.css` follows the window's height, so sizes in rem keep fitting. On a phone, settings that
   don't fit (settings plus categories) split into two steps with `useSplitSettings`. Each
-  game's play screens get one `@media (min-width: 64rem)` block at the end of the game's
-  CSS module. Playwright runs every spec on a phone and on a 1440×900 desktop.
+  game's play screens get one desktop `@media` block at the end of the game's CSS module.
+  Playwright runs every spec on a phone, an upright tablet and a 1440×900 desktop.
+- **Tablets.** Upright (`(min-width: 44rem) and (orientation: portrait)`) a tablet shows the
+  phone's one column, scaled up by the root font size, with all the settings on one step. On
+  its side (`(min-width: 64rem) and (orientation: landscape)`) it gets the desktop layout, with
+  tighter spacing on short touch screens. `src/layout/screens.ts` names the same queries for
+  components. Installed on a phone, the app stays upright (`src/app/keepPhoneUpright.ts`).
 - **Offline and private by default.** No network calls, analytics or accounts in game
   flows. Anything a game needs (word lists, locations) ships with the app.
 - **Accessible.** Use semantic HTML and real buttons and links. Tests query by role and

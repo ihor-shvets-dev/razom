@@ -107,7 +107,7 @@ button.link:disabled {
   text-align: center;
 }
 
-@media (min-width: 64rem) {
+@media (min-width: 64rem) and (orientation: landscape) {
   .dialog {
     inset: 0;
     max-width: 30rem;

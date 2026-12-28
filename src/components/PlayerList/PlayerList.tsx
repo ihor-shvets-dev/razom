@@ -63,14 +63,16 @@ export function PlayerList({ minPlayers, maxPlayers, lead, onEdit }: PlayerListP
 
   return (
     <>
-      <PlayerCircles
-        className={styles.circles}
-        colors={roster.players.map((player) => colorToken(player.color))}
-      />
-      <p className={styles.lead}>
-        {lead ??
-          `${t('players.lead', { min: minPlayers, max: maxPlayers })} ${t('players.shared')}`}
-      </p>
+      <div className={styles.intro}>
+        <PlayerCircles
+          className={styles.circles}
+          colors={roster.players.map((player) => colorToken(player.color))}
+        />
+        <p className={styles.lead}>
+          {lead ??
+            `${t('players.lead', { min: minPlayers, max: maxPlayers })} ${t('players.shared')}`}
+        </p>
+      </div>
       <ul ref={list} className={styles.list}>
         {roster.players.map((player, index) => {
           const number = index + 1

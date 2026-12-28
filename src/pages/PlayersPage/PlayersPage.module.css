@@ -75,7 +75,7 @@
 }
 
 /* Desktop: how many players on the left, their names on the right. */
-@media (min-width: 64rem) {
+@media (min-width: 64rem) and (orientation: landscape) {
   .players {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);

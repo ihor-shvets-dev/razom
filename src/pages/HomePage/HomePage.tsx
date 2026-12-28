@@ -5,6 +5,7 @@ import { Icon } from '../../components/Icon/Icon'
 import type { Device } from '../../games/registry'
 import { DESKTOP_FIRST, gamesByDevice } from '../../games/registry'
 import { useMediaQuery } from '../../hooks/useMediaQuery'
+import { DESKTOP_SCREEN } from '../../layout/screens'
 import styles from './HomePage.module.css'
 
 const DEVICE_ICONS: Record<Device, IconName[]> = {
@@ -15,7 +16,7 @@ const DEVICE_ICONS: Record<Device, IconName[]> = {
 export function HomePage() {
   const { t } = useTranslation()
   // A computer shows the games it plays well first; a phone keeps phone games on top.
-  const isDesktop = useMediaQuery('(min-width: 64rem)')
+  const isDesktop = useMediaQuery(DESKTOP_SCREEN)
 
   return (
     <div className={styles.page}>

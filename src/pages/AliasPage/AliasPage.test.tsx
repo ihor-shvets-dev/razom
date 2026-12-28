@@ -61,15 +61,19 @@ describe('AliasPage', () => {
     )
     const { user } = await setUpGame()
     await user.click(screen.getByRole('button', { name: 'Назад' }))
-    await user.click(screen.getByRole('button', { name: 'Взяти наші команди (2)' }))
 
-    expect(screen.getByRole('textbox', { name: 'Назва команди 1' })).toHaveValue('Сови')
-    expect(screen.getByText('Оля, Іра')).toBeInTheDocument()
+    const name = screen.getByRole('textbox', { name: 'Назва команди 1' })
+    expect(name).toHaveValue('Сови')
+    expect(within(screen.getByRole('region', { name: 'Сови' })).getByText('Іра')).toBeVisible()
+    expect(screen.getByRole('button', { name: 'Перемішати ще раз' })).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Стерти команди' })).not.toBeInTheDocument()
+    await user.clear(name)
+    await user.type(name, 'Пугачі')
 
     await user.click(screen.getByRole('button', { name: 'Далі' }))
     await user.click(screen.getByRole('button', { name: 'Далі' }))
     await user.click(screen.getByRole('button', { name: 'Почати гру' }))
-    expect(screen.getByRole('heading', { level: 1, name: 'Сови' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1, name: 'Пугачі' })).toBeInTheDocument()
     // The team decides who explains, so the screen names no player.
     expect(screen.queryByText(/Оля/)).not.toBeInTheDocument()
   })

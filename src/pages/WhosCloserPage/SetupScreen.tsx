@@ -180,9 +180,9 @@ function TeamsStep({ game }: { game: WhosCloser }) {
   return (
     <>
       <p className={styles.hint}>{t('whosCloser.teams.lead')}</p>
-      {ready && <TeamsEditor roster={roster} fixedCount={2} />}
+      {ready && <TeamsEditor roster={roster} inGame fixedCount={2} />}
       <Link className={styles.playersLink} to="/players">
-        {t('whosCloser.teams.editPlayers')}
+        {t('teams.editPlayers')}
       </Link>
     </>
   )

@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { toSecondSettingsStep } from './steps.ts'
 
 test('players set up for one game are ready in the next', async ({ page }) => {
   await page.goto('/games/whos-closer')
@@ -28,6 +29,14 @@ test('players get colours and are split into teams that can be rearranged', asyn
     await page.getByRole('button', { name: /Додати гравця/ }).click()
     await page.getByRole('textbox', { name: `Ім’я гравця ${number}` }).fill(name)
   }
+  // Drag the last player to the top of the list by the handle.
+  await page
+    .getByRole('button', { name: 'Перемістити гравця 4 вище чи нижче' })
+    .dragTo(page.getByRole('button', { name: 'Перемістити гравця 1 вище чи нижче' }))
+  for (const [index, name] of ['Марко', 'Оля', 'Петро', 'Іра'].entries()) {
+    await expect(page.getByRole('textbox', { name: `Ім’я гравця ${index + 1}` })).toHaveValue(name)
+  }
+
   await page.getByRole('button', { name: 'Колір гравця 1' }).click()
   await page.getByRole('button', { name: 'Колір 6' }).click()
 
@@ -49,4 +58,14 @@ test('players get colours and are split into teams that can be rearranged', asyn
   // The teams survive a reload.
   await page.reload()
   await expect(second.getByRole('listitem')).toHaveCount(3)
+
+  // Alias plays with them, and they can still be changed there.
+  await page.goto('/games/alias')
+  await page.getByRole('button', { name: 'Нова гра' }).click()
+  await expect(second.getByRole('listitem')).toHaveCount(3)
+  await page.getByRole('textbox', { name: 'Назва команди 1' }).fill('Сови')
+  await page.getByRole('button', { name: 'Далі' }).click()
+  await toSecondSettingsStep(page)
+  await page.getByRole('button', { name: 'Почати гру' }).click()
+  await expect(page.getByRole('heading', { level: 1, name: 'Сови' })).toBeVisible()
 })

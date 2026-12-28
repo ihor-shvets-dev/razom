@@ -31,6 +31,19 @@ describe('PlayersPage', () => {
     expect(screen.queryByRole('button', { name: 'Колір 5' })).not.toBeInTheDocument()
   })
 
+  it('reorders the players with the arrow keys on the handle', async () => {
+    seat(['Оля', 'Тарас', 'Іра'])
+    const { user } = renderRoute('/players')
+    const names = () => saved().players.map((player) => player.name)
+
+    screen.getByRole('button', { name: 'Перемістити гравця 1 вище чи нижче' }).focus()
+    await user.keyboard('{ArrowDown}{ArrowDown}')
+    expect(names()).toEqual(['Тарас', 'Іра', 'Оля'])
+    // The handle keeps the focus as its row moves, and stops at the end of the list.
+    await user.keyboard('{ArrowDown}{ArrowUp}')
+    expect(names()).toEqual(['Тарас', 'Оля', 'Іра'])
+  })
+
   it('splits the players into teams and moves one with a tap', async () => {
     seat(['Оля', 'Тарас', 'Іра', 'Петро'])
     const { user } = renderRoute('/players')

@@ -108,6 +108,7 @@ export const en = {
     shared: 'The list is saved for every game.',
     placeholder: 'Player {{number}}',
     label: 'Player {{number}} name',
+    move: 'Move player {{number}} up or down',
     remove: 'Remove player {{number}}',
     add: 'Add a player',
     color: 'Player {{number}} colour',
@@ -123,7 +124,7 @@ export const en = {
     done: 'Done',
     tabs: { players: 'Players', teams: 'Teams' },
     playersLead:
-      'Everyone at the table, set up once for the evening. Tap a circle to pick a colour.',
+      'Everyone at the table, set up once for the evening. Tap a circle to pick a colour, or drag the dots to change the order.',
     count: 'How many players',
     otherCount: 'Other',
     startOver: 'Create a new list',
@@ -144,6 +145,7 @@ export const en = {
     bench: 'No team',
     empty: 'Nobody here yet',
     clear: 'Delete the teams',
+    editPlayers: 'Edit the player list',
     needPlayers: 'Add at least {{count}} players on the Players tab first.',
   },
   results: {
@@ -225,7 +227,6 @@ export const en = {
     teams: {
       title: 'Teams',
       lead: 'This game is always two teams, so we split your players into two.',
-      editPlayers: 'Edit the player list',
     },
     categories: {
       title: 'Categories',
@@ -391,7 +392,6 @@ export const en = {
       title: 'Teams',
       label: 'Team {{number}} name',
       placeholder: 'Team {{number}}',
-      fromPlayers: 'Use our teams ({{count}})',
       splitPlayers: 'Split the players into teams',
       random: 'Random name for team {{number}}',
       remove: 'Remove team {{number}}',

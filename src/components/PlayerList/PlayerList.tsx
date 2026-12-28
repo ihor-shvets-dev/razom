@@ -1,4 +1,4 @@
-import { useState, type KeyboardEvent, type ReactNode } from 'react'
+import { useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { MAX_NAME_LENGTH, MAX_PLAYERS } from '../../players/players'
 import {
@@ -14,6 +14,7 @@ import { Icon } from '../Icon/Icon'
 import { PlayerCircles } from '../PlayerCircles/PlayerCircles'
 import styles from './PlayerList.module.css'
 import { setRoster, useRoster } from './usePlayers'
+import { useReorder } from './useReorder'
 
 interface PlayerListProps {
   minPlayers: number
@@ -39,8 +40,8 @@ function focusNextName(event: KeyboardEvent<HTMLInputElement>) {
 }
 
 /**
- * Edits the shared player list: names and colours. Every game shows this same
- * list, so the names typed for one game are already there for the next.
+ * Edits the shared player list: names, colours and the order players sit in. Every game
+ * shows this same list, so the names typed for one game are already there for the next.
  */
 export function PlayerList({ minPlayers, maxPlayers, lead, onEdit }: PlayerListProps) {
   const { t } = useTranslation()
@@ -50,6 +51,15 @@ export function PlayerList({ minPlayers, maxPlayers, lead, onEdit }: PlayerListP
     onEdit?.()
     setRoster(next)
   }
+
+  const list = useRef<HTMLUListElement>(null)
+  /** The row at this height, or the nearest one when the finger is above or below the list. */
+  const rowAt = (y: number) => {
+    const rows = [...(list.current?.children ?? [])]
+    const below = rows.findIndex((row) => y < row.getBoundingClientRect().bottom)
+    return below === -1 ? rows.length - 1 : below
+  }
+  const { dragging, handleProps } = useReorder(roster, update, rowAt)
 
   return (
     <>
@@ -61,13 +71,25 @@ export function PlayerList({ minPlayers, maxPlayers, lead, onEdit }: PlayerListP
         {lead ??
           `${t('players.lead', { min: minPlayers, max: maxPlayers })} ${t('players.shared')}`}
       </p>
-      <ul className={styles.list}>
+      <ul ref={list} className={styles.list}>
         {roster.players.map((player, index) => {
           const number = index + 1
-          const open = picking === player.id
+          const open = picking === player.id && dragging === null
           return (
-            <li key={player.id} className={styles.player}>
+            <li
+              key={player.id}
+              className={styles.player}
+              data-dragging={dragging === player.id || undefined}
+            >
               <div className={styles.row}>
+                <button
+                  type="button"
+                  className={styles.handle}
+                  aria-label={t('players.move', { number })}
+                  {...handleProps(player.id)}
+                >
+                  <Icon name="grip" />
+                </button>
                 <button
                   type="button"
                   className={styles.color}

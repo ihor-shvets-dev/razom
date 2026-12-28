@@ -162,8 +162,8 @@ export const uk: Translation = {
     difficulty: 'Складність слів',
     difficulties: {
       easy: { name: 'Легкі', example: 'кіт, жаба, риба' },
-      medium: { name: 'Середні', example: 'кухар, пожежник' },
-      hard: { name: 'Складні', example: 'привид, русалка' },
+      medium: { name: 'Середні', example: 'маяк, шпигун, свобода' },
+      hard: { name: 'Складні', example: 'ефект метелика, Попелюшка' },
       mix: { name: 'Мікс', example: 'усі рівні впереміш' },
     },
     levelName: {
@@ -395,8 +395,8 @@ export const uk: Translation = {
       difficulty: 'Складність слів',
       difficulties: {
         easy: { name: 'Легкі', example: 'кіт, м’яч, торт' },
-        medium: { name: 'Середні', example: 'маяк, пилосос, караоке' },
-        hard: { name: 'Складні', example: 'ностальгія, дедлайн, карма' },
+        medium: { name: 'Середні', example: 'маяк, караоке, свобода' },
+        hard: { name: 'Складні', example: 'ефект метелика, іронія' },
         mix: { name: 'Мікс', example: 'усі рівні впереміш' },
       },
       duration: 'Тривалість раунду',

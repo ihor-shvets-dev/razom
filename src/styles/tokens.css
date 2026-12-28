@@ -34,12 +34,12 @@
   --icon-blue: #2563eb;
   --icon-amber: #ca8a04;
   --icon-purple: #8b5cf6;
-  --glow-green: color-mix(in srgb, var(--icon-green) 34%, transparent);
-  --glow-pink: color-mix(in srgb, var(--icon-pink) 34%, transparent);
-  --glow-orange: color-mix(in srgb, var(--icon-orange) 34%, transparent);
-  --glow-blue: color-mix(in srgb, var(--icon-blue) 30%, transparent);
-  --glow-amber: color-mix(in srgb, var(--icon-amber) 34%, transparent);
-  --glow-purple: color-mix(in srgb, var(--icon-purple) 34%, transparent);
+  --glow-green: color-mix(in srgb, var(--icon-green) 17%, transparent);
+  --glow-pink: color-mix(in srgb, var(--icon-pink) 17%, transparent);
+  --glow-orange: color-mix(in srgb, var(--icon-orange) 22%, transparent);
+  --glow-blue: color-mix(in srgb, var(--icon-blue) 17%, transparent);
+  --glow-amber: color-mix(in srgb, var(--icon-amber) 17%, transparent);
+  --glow-purple: color-mix(in srgb, var(--icon-purple) 22%, transparent);
 
   /* Feedback: warm green and red for right/wrong, more/less */
   --color-success: #22a06b;

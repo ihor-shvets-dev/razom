@@ -55,8 +55,8 @@ npm run build        # production build with service worker
 - **Each game has its own glow.** `src/styles/game-themes.css` overrides the accent tokens
   (`--color-accent`, `--color-accent-2`, `--gradient-accent`, `--glow-*`) per game, keyed by
   `data-game`, which `GamePage` sets on `<html>`. Game screens use the tokens, never fixed
-  game colours, and the gray-black base never changes. Outside a game the page glows in the
-  six colours of the app icon (`--icon-*`), placed as they are in the icon.
+  game colours, and the gray-black base never changes. Outside a game the same two
+  corners glow in the six colours of the app icon (`--icon-*`), three in each corner.
 - **Mobile-first.** Design for a ~390px wide phone held in portrait; tap targets at least
   44px (`--tap-target`). On a phone the whole page scrolls, header included, without
   bouncing, and a screen's main buttons sit in an `ActionBar` at the very bottom,

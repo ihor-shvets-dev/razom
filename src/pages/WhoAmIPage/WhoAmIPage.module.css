@@ -1,6 +1,6 @@
 /*
  * Colours come from the who-am-i theme in styles/game-themes.css: a violet card that
- * turns over to sunny yellow, and a stopwatch above it.
+ * turns over to a yellow and coral sunset, and a stopwatch above it.
  */
 
 .screen {
@@ -43,7 +43,7 @@
   --card-back: var(--who-card);
   --on-card-back: var(--on-who-card);
   --card-dots: var(--who-card-dots);
-  --card-front: var(--color-accent-2);
+  --card-front: var(--who-card-front);
   --on-card-front: var(--color-on-accent-2);
   flex: 1;
   display: flex;
@@ -175,6 +175,11 @@
     justify-content: center;
     gap: var(--space-4);
     padding-block: var(--space-6);
+  }
+
+  /* The winner beside the table needs the room of two columns. */
+  .winner {
+    max-width: var(--wide-max-width);
   }
 
   .page {

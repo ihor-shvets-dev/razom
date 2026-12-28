@@ -56,7 +56,8 @@
   --gradient-accent: linear-gradient(135deg, #ffe08a 0%, #f2c14e 45%, #f08a24 100%);
   --glow-accent: 0 0 0 1px rgb(242 193 78 / 0.35), 0 8px 32px -8px rgb(240 138 36 / 0.45);
   --glow-ambient: rgb(242 193 78 / 0.13);
-  --glow-ambient-top: rgb(255 244 220 / 0.05);
+  /* White light from the top left, yellow from the bottom right */
+  --glow-ambient-top: rgb(255 255 255 / 0.15);
 }
 
 /* Alias: hot orange with a cool blue glow, and a sunny yellow word circle */
@@ -132,8 +133,10 @@
   --glow-accent: 0 0 0 1px rgb(155 92 255 / 0.35), 0 8px 32px -8px rgb(122 46 224 / 0.55);
   --glow-ambient: rgb(155 92 255 / 0.16);
   --glow-ambient-top: rgb(255 201 60 / 0.1);
-  /* The word card: violet face down, sunny yellow with the word */
+  /* The word card: violet face down, a sunset from yellow to coral with the word */
   --who-card: #6a2bc9;
+  --who-card-front: radial-gradient(120% 90% at 30% 10%, #ffe07a 0%, #ffbf45 45%, #ff8a66 100%);
+  --art-front: var(--who-card-front);
   --who-card-dots: #7b3edb;
   --on-who-card: #ffffff;
 }
@@ -146,8 +149,12 @@
   --color-on-accent: #1a0507;
   --color-accent-2: #3d7bff;
   --color-on-accent-2: #ffffff;
-  /* Two flat colours, never blended: red is the first option, blue the second. */
+  /* Red is the first option, blue the second: each is shaded, but they never blend. */
   --gradient-accent: #ff3b4f;
+  --wyr-first: radial-gradient(120% 90% at 30% 10%, #ff5c6a 0%, #ff3b4f 40%, #c81e3f 100%);
+  --wyr-second: radial-gradient(120% 90% at 30% 10%, #5a92ff 0%, #3d7bff 40%, #1f4fce 100%);
+  --art-back: var(--wyr-first);
+  --art-front: var(--wyr-second);
   --glow-accent: 0 10px 40px -12px rgb(255 59 79 / 0.5);
   --glow-ambient: rgb(61 123 255 / 0.16);
   --glow-ambient-top: rgb(255 59 79 / 0.18);

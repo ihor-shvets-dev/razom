@@ -170,13 +170,13 @@
     filter 0.3s;
 }
 
-/* The two options in the game's two plain colours, as on its icon, with white text. */
+/* The two options in the game's two colours, lit from the top left like Who's First's cards. */
 .halfA {
-  background: var(--color-accent);
+  background: var(--wyr-first);
 }
 
 .halfB {
-  background: var(--color-accent-2);
+  background: var(--wyr-second);
 }
 
 .half:focus-visible {

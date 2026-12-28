@@ -62,14 +62,29 @@ body {
 }
 
 /*
- * The page light: two soft glows in opposite corners, top left and bottom right, tinted by
- * the current game. Nothing else lights the background. Fixed so it never scrolls or cuts off.
+ * The page light in a game: two soft glows in opposite corners, top left and bottom right,
+ * tinted by that game. Fixed so it never scrolls or cuts off.
  */
 :root {
   --glow-size: max(18rem, 70vmin);
   --page-glow:
     radial-gradient(circle var(--glow-size) at 0% 0%, var(--glow-ambient-top), transparent),
     radial-gradient(circle var(--glow-size) at 100% 100%, var(--glow-ambient), transparent);
+}
+
+/*
+ * Outside a game the page is lit like the app icon: the same six colours in the same places,
+ * spread around the edges of the screen, so the middle stays dark and warm.
+ */
+:root:not([data-game]) {
+  --petal: 46% 34%;
+  --page-glow:
+    radial-gradient(var(--petal) at 50% 0%, var(--glow-green), transparent),
+    radial-gradient(var(--petal) at 100% 25%, var(--glow-pink), transparent),
+    radial-gradient(var(--petal) at 100% 75%, var(--glow-orange), transparent),
+    radial-gradient(var(--petal) at 50% 100%, var(--glow-blue), transparent),
+    radial-gradient(var(--petal) at 0% 75%, var(--glow-amber), transparent),
+    radial-gradient(var(--petal) at 0% 25%, var(--glow-purple), transparent);
 }
 
 body::before {
@@ -79,6 +94,7 @@ body::before {
   z-index: -1;
   pointer-events: none;
   background: var(--page-glow);
+  background-blend-mode: screen;
 }
 
 h1,

@@ -1,5 +1,5 @@
 /*
- * Design tokens. Warm gray-black base with amber, orange and pink accents, like the app icon.
+ * Design tokens. Warm gray-black base with amber, orange and pink accents.
  * Keep every color here; components reference variables only.
  * Never a navy or blue-tinted base. Each game swaps in its own accent and
  * glow (see game-themes.css); the base stays the same everywhere.
@@ -15,20 +15,31 @@
   --color-text: #f6efe6;
   --color-text-muted: #ada295;
 
-  /* Accent: the three warm circles of the app icon, amber, orange and pink */
+  /* Accent: warm amber, running into orange and pink */
   --color-accent: #f59e0b;
   --color-accent-hover: #fbbf24;
-  --color-ember: #f97316;
-  --color-pink: #ff5d6f;
   --color-on-accent: #1a1209;
   /* A second accent for highlights next to the main one (badges, selected tiles). */
   --color-accent-2: #fbbf24;
   --color-on-accent-2: #1a1209;
   --gradient-accent: linear-gradient(135deg, #fbbf24 0%, #f97316 50%, #ff5d6f 100%);
   --glow-accent: 0 0 0 1px rgb(249 115 22 / 0.35), 0 8px 32px -8px rgb(255 93 111 / 0.45);
-  /* The soft light behind the page: top-left corner (top) and bottom-right corner. */
-  --glow-ambient: rgb(255 93 111 / 0.14);
-  --glow-ambient-top: rgb(251 191 36 / 0.18);
+  /*
+   * The six circles of the app icon (public/favicon.svg), clockwise from the top, and the soft
+   * light each one casts behind the home screen. Games set their own two corner glows.
+   */
+  --icon-green: #22a06b;
+  --icon-pink: #db2777;
+  --icon-orange: #ea580c;
+  --icon-blue: #2563eb;
+  --icon-amber: #ca8a04;
+  --icon-purple: #8b5cf6;
+  --glow-green: color-mix(in srgb, var(--icon-green) 34%, transparent);
+  --glow-pink: color-mix(in srgb, var(--icon-pink) 34%, transparent);
+  --glow-orange: color-mix(in srgb, var(--icon-orange) 34%, transparent);
+  --glow-blue: color-mix(in srgb, var(--icon-blue) 30%, transparent);
+  --glow-amber: color-mix(in srgb, var(--icon-amber) 34%, transparent);
+  --glow-purple: color-mix(in srgb, var(--icon-purple) 34%, transparent);
 
   /* Feedback: warm green and red for right/wrong, more/less */
   --color-success: #22a06b;

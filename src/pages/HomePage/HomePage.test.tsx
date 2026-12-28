@@ -28,8 +28,13 @@ describe('HomePage', () => {
         .getAllByRole('heading', { level: 3 })
         .map((game) => game.textContent)
 
-    expect(gamesIn('Краще на телефоні')).toEqual(['Крокодил', 'Alias', 'Хто я?', 'Шпигун'])
-    expect(gamesIn('Телефон або комп’ютер')).toEqual([
+    expect(gamesIn('Найкраще на телефоні, гірше на комп’ютері')).toEqual([
+      'Крокодил',
+      'Alias',
+      'Хто я?',
+      'Шпигун',
+    ])
+    expect(gamesIn('Найкраще на комп’ютері, гірше на телефоні')).toEqual([
       'Хто перший',
       'Вгадай слово',
       'Хто ближче',

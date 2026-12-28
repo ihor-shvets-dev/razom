@@ -7,12 +7,12 @@ export type GameStatus = 'available' | 'comingSoon'
 
 /**
  * Where a game plays best. Phone games are passed around the table or held
- * up to a forehead; the rest play just as well on a phone or a computer screen.
+ * up to a forehead; the rest are best on a big screen everyone can see.
  */
-export const DEVICES = ['phone', 'any'] as const
+export const DEVICES = ['phone', 'desktop'] as const
 export type Device = (typeof DEVICES)[number]
 /** Device order on a computer: games it plays well first, phone games last. */
-export const DESKTOP_FIRST: readonly Device[] = ['any', 'phone']
+export const DESKTOP_FIRST: readonly Device[] = ['desktop', 'phone']
 
 export interface GameInfo {
   id: GameId
@@ -47,18 +47,18 @@ export const GAMES: readonly GameInfo[] = [
     minPlayers: 2,
     maxPlayers: 12,
     status: 'available',
-    device: 'any',
+    device: 'desktop',
   },
-  { id: 'guess-the-word', emoji: '🔤', minPlayers: 2, status: 'available', device: 'any' },
+  { id: 'guess-the-word', emoji: '🔤', minPlayers: 2, status: 'available', device: 'desktop' },
   {
     id: 'whos-closer',
     emoji: '🎯',
     minPlayers: 2,
     maxPlayers: 12,
     status: 'available',
-    device: 'any',
+    device: 'desktop',
   },
-  { id: 'would-you-rather', emoji: '⚖️', minPlayers: 2, status: 'available', device: 'any' },
+  { id: 'would-you-rather', emoji: '⚖️', minPlayers: 2, status: 'available', device: 'desktop' },
 ]
 
 export function findGame(id: string | undefined): GameInfo | undefined {

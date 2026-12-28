@@ -44,6 +44,8 @@
   /* Feedback: warm green and red for right/wrong, more/less */
   --color-success: #22a06b;
   --color-danger: #e5484d;
+  /* In between: works, but not the best choice */
+  --color-warning: #facc15;
   /* Deeper fills behind white text, so it keeps 4.5:1 contrast */
   --color-success-fill: #178350;
   --color-danger-fill: #c93a3f;

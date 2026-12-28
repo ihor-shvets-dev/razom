@@ -61,11 +61,11 @@
 }
 
 .group[data-device='any'] .icons {
-  color: var(--color-ember);
+  color: var(--icon-orange);
 }
 
 .group[data-device='phone'] .icons {
-  color: var(--color-pink);
+  color: var(--icon-pink);
 }
 
 .list {

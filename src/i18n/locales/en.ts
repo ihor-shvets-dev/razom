@@ -164,8 +164,8 @@ export const en = {
     difficulty: 'Word difficulty',
     difficulties: {
       easy: { name: 'Easy', example: 'cat, frog, fish' },
-      medium: { name: 'Medium', example: 'chef, firefighter' },
-      hard: { name: 'Hard', example: 'ghost, mermaid' },
+      medium: { name: 'Medium', example: 'lighthouse, spy, freedom' },
+      hard: { name: 'Hard', example: 'time machine, Cinderella' },
       mix: { name: 'Mix', example: 'all levels mixed' },
     },
     levelName: {
@@ -397,8 +397,8 @@ export const en = {
       difficulty: 'Word difficulty',
       difficulties: {
         easy: { name: 'Easy', example: 'cat, ball, cake' },
-        medium: { name: 'Medium', example: 'lighthouse, vacuum cleaner, karaoke' },
-        hard: { name: 'Hard', example: 'nostalgia, deadline, karma' },
+        medium: { name: 'Medium', example: 'lighthouse, karaoke, freedom' },
+        hard: { name: 'Hard', example: 'time machine, nostalgia' },
         mix: { name: 'Mix', example: 'all levels shuffled together' },
       },
       duration: 'Round length',

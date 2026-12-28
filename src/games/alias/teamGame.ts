@@ -1,8 +1,8 @@
 import type { Language } from '../../i18n/language'
 import { WORDS as CROCODILE_WORDS } from '../crocodile/words'
 import type { WordList } from '../shared/difficulty'
+import { WORDS as ALIAS_WORDS } from '../shared/words'
 import { ALIAS_STORAGE_KEY, type SetupStep } from './storage'
-import { WORDS as ALIAS_WORDS } from './words'
 
 /**
  * Alias's team rounds (teams, a clock, guessed and skipped words, a target) are

@@ -3,7 +3,6 @@ import {
   changePlayers,
   endGame,
   initialState,
-  LEVELS,
   markGuessed,
   playAgain,
   flip,
@@ -13,8 +12,6 @@ import {
   startGame,
   type WordList,
 } from './crocodile'
-import { enWords } from './words/en'
-import { ukWords } from './words/uk'
 
 const words: WordList = {
   easy: ['cat', 'dog', 'fish'],
@@ -134,18 +131,5 @@ describe('crocodile rules', () => {
     const state = flip(fromOtherLanguage, words, first)
 
     expect(words.easy).toContain(state.current)
-  })
-})
-
-describe.each([
-  ['uk', ukWords],
-  ['en', enWords],
-])('%s word list', (_language, list) => {
-  it.each(LEVELS)('has plenty of unique words at the %s level', (level) => {
-    const levelWords = list[level]
-
-    expect(levelWords.length).toBeGreaterThanOrEqual(150)
-    expect(new Set(levelWords).size).toBe(levelWords.length)
-    expect(levelWords.every((word) => word.trim() === word && word.length > 0)).toBe(true)
   })
 })

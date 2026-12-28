@@ -103,6 +103,32 @@ test.describe('desktop', () => {
     })
   }
 
+  for (const id of [
+    'whos-closer',
+    'spy',
+    'whos-first',
+    'guess-the-word',
+    'who-am-i',
+    'would-you-rather',
+  ]) {
+    test(`${id}: the categories are in a column on the right, all on one screen`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: 1440, height: 790 })
+      await startWithPlayers(page, id, 'Далі')
+
+      const options = await box(page.getByRole('region').first())
+      const categories = await box(
+        page
+          .getByRole('region')
+          .filter({ has: page.getByRole('button', { name: /(Обрати|Зняти) всі/ }) }),
+      )
+      expect(categories.x).toBeGreaterThan(options.x + options.width)
+      expect(Math.abs(categories.y - options.y)).toBeLessThan(4)
+      expect(await page.evaluate(() => document.documentElement.scrollHeight - innerHeight)).toBe(0)
+    })
+  }
+
   test('crocodile: the card is in the middle, the scores beside it', async ({ page }) => {
     await startWithPlayers(page, 'crocodile', 'Далі')
     await page.getByRole('button', { name: 'Почати гру' }).click()

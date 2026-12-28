@@ -12,7 +12,6 @@ import {
   lapWinner,
   markUsed,
   matchScores,
-  parseCustom,
   rematch,
   scoreboard,
   startMatch,
@@ -39,14 +38,6 @@ const settings = (patch: Partial<Settings>): Settings => ({ ...defaultSettings, 
 const first = () => 0
 
 describe('who am I rules', () => {
-  it('splits own words on commas, semicolons and new lines', () => {
-    expect(parseCustom('Grandma,  our   cat ;\nGrandma\n\n, The cottage')).toEqual([
-      'Grandma',
-      'our cat',
-      'The cottage',
-    ])
-  })
-
   it('builds one pool from the chosen topics without duplicates', () => {
     const chosen = settings({ topics: ['animals', 'food', 'custom'], custom: 'Dog, Grandma' })
     expect(wordPool(chosen, lists)).toEqual(['Cat', 'Dog', 'Pizza', 'Grandma'])

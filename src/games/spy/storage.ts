@@ -25,6 +25,7 @@ export function loadSpySettings(
       players: typeof record.players === 'number' ? record.players : defaultSettings.players,
       spies: typeof record.spies === 'number' ? record.spies : defaultSettings.spies,
       categories: categories.length > 0 ? categories : defaultSettings.categories,
+      shuffleOrder: record.shuffleOrder === true,
     })
   } catch {
     return defaultSettings

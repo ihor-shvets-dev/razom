@@ -106,8 +106,8 @@ export function PlayScreen({ game, onChange }: PlayScreenProps) {
         {/* The cards still to come peek out from under the one in play. */}
         {left > 1 && <span className={`${styles.stacked} ${styles.stacked2}`} aria-hidden="true" />}
         {left > 0 && <span className={`${styles.stacked} ${styles.stacked1}`} aria-hidden="true" />}
-        {/* A new key deals a new card for every question; the last pick throws the old one off. */}
-        <div key={game.index} className={styles.card}>
+        {/* A new key deals a new card for every question, skipped ones too; the last pick throws the old one off. */}
+        <div key={`${game.index}-${question.a}`} className={styles.card}>
           <button
             type="button"
             className={`${styles.half} ${styles.halfA}`}

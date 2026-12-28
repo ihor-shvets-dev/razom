@@ -5,19 +5,21 @@ import { CategoryPicker } from '../../components/CategoryPicker/CategoryPicker'
 import { FormError } from '../../components/FormError/FormError'
 import { GameArt } from '../../components/GameArt/GameArt'
 import { GameIntro } from '../../components/GameIntro/GameIntro'
-import { OptionGroup } from '../../components/OptionGroup/OptionGroup'
 import { PlayerList } from '../../components/PlayerList/PlayerList'
 import { ScreenLayout } from '../../components/ScreenLayout/ScreenLayout'
+import { SettingsColumns } from '../../components/SettingsColumns/SettingsColumns'
 import { SettingsSection } from '../../components/SettingsSection/SettingsSection'
 import { StepHeader } from '../../components/StepHeader/StepHeader'
+import { Stepper } from '../../components/Stepper/Stepper'
 import { Toggle } from '../../components/Toggle/Toggle'
 import type { Settings } from '../../games/would-you-rather/storage'
 import { useSplitSettings } from '../../hooks/useSplitSettings'
 import {
   CATEGORIES,
   CATEGORY_EMOJI,
+  MAX_ROUNDS,
   questionCount,
-  ROUNDS,
+  ROUND_PRESETS,
   type QuestionBank,
 } from '../../games/would-you-rather/wouldYouRather'
 import { checkPlayers, MAX_PLAYERS, type PlayersError } from '../../players/players'
@@ -104,7 +106,7 @@ export function MenuScreen({
     )
   }
 
-  const { showFirst, showSecond } = split
+  const { showSecond } = split
   const onCategories = split.separate && showSecond
 
   return (
@@ -130,14 +132,17 @@ export function MenuScreen({
         )
       }
     >
-      <div className={styles.settings}>
-        {showFirst && (
-          <div className={styles.options}>
+      <SettingsColumns
+        show={split}
+        options={
+          <>
             <SettingsSection title={t('wouldYouRather.rounds')}>
-              <OptionGroup
+              <Stepper
                 label={t('wouldYouRather.rounds')}
                 value={settings.rounds}
-                options={ROUNDS.map((rounds) => ({ value: rounds, label: String(rounds) }))}
+                min={1}
+                max={MAX_ROUNDS}
+                presets={ROUND_PRESETS}
                 onChange={(rounds) => onChange({ ...settings, rounds })}
               />
             </SettingsSection>
@@ -153,9 +158,9 @@ export function MenuScreen({
                 onChange={(shuffleOrder) => onChange({ ...settings, shuffleOrder })}
               />
             </SettingsSection>
-          </div>
-        )}
-        {showSecond && (
+          </>
+        }
+        categories={
           <CategoryPicker
             title={t('wouldYouRather.categoriesTitle')}
             items={CATEGORIES.map((category) => ({
@@ -171,8 +176,8 @@ export function MenuScreen({
               })
             }
           />
-        )}
-      </div>
+        }
+      />
     </ScreenLayout>
   )
 }

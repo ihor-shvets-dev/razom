@@ -89,6 +89,12 @@ export const uk: Translation = {
     changeSettings: 'Змінити налаштування',
     rules: 'Правила',
     difficulty: 'Складність слів',
+    /** A category for the players' own list of words. */
+    ownWords: {
+      name: 'Власні слова',
+      placeholder: 'Бабуся, Наш кіт Мурчик, Дача…',
+      hint: 'Пишіть через кому або з нового рядка.',
+    },
     shuffle: {
       label: 'Перемішувати щораунду',
       on: 'Щоразу новий порядок гравців',
@@ -509,16 +515,17 @@ export const uk: Translation = {
   guessTheWord: {
     tagline: 'Називайте літери, щоб відкрити приховане слово. Хто першим його назве, отримує бал.',
     categoriesTitle: 'Категорії',
-    noCategories: 'Оберіть хоча б одну категорію.',
+    errors: {
+      noCategories: 'Оберіть хоча б одну категорію.',
+      noOwnWords: 'Напишіть власні слова або зніміть цю категорію.',
+      badOwnWords: 'Не вийде загадати: {{words}}. Потрібно від 2 до 30 літер, без цифр і знаків.',
+    },
     players: {
       start: 'Почати гру',
       whoGuessed: 'Хто вгадав?',
       end: 'Завершити гру',
     },
-    ownWord: {
-      title: 'Своє слово',
-      name: 'Загадати своє слово',
-    },
+    ownWord: 'Власне слово',
     pickLetter: 'Літера',
     hideLetters: 'Сховати літери',
     themes: {
@@ -532,7 +539,7 @@ export const uk: Translation = {
       school: 'Школа',
       clothes: 'Одяг',
       space: 'Космос',
-      own: 'слово від ведучого',
+      own: 'Власні слова',
     },
     theme: 'Категорія: <b>{{theme}}</b> · Літер: <b>{{count}}</b>',
     misses: 'Помилки',
@@ -555,7 +562,7 @@ export const uk: Translation = {
       solvedText: 'Слово «{{word}}». Помилок по дорозі: {{misses}}.',
     },
     own: {
-      title: 'Загадати своє слово',
+      title: 'Загадати власне слово',
       lead: 'Введіть слово так, щоб інші не бачили, а потім передайте телефон тому, хто вгадує.',
       label: 'Слово',
       show: 'Показати',
@@ -580,12 +587,9 @@ export const uk: Translation = {
       'Слово бачать усі, крім тебе. Став питання, на які відповідають лише «так» або «ні». Хто за раунд вгадав найшвидше, отримує бал.',
     setup: {
       topics: 'Категорії',
-      customLabel: 'Свої слова',
-      customPlaceholder: 'Бабуся, Наш кіт Мурчик, Дача…',
-      customHint: 'Пишіть через кому або з нового рядка.',
       start: 'Почати гру',
       noTopics: 'Оберіть хоча б одну категорію.',
-      noWords: 'Додайте свої слова або оберіть іншу категорію.',
+      noWords: 'Додайте власні слова або оберіть іншу категорію.',
     },
     turn: {
       guesser: 'Вгадує {{name}}',
@@ -608,7 +612,6 @@ export const uk: Translation = {
       famous: 'Відомі українці',
       sports: 'Види спорту',
       countries: 'Країни',
-      custom: 'Свої слова',
     },
     result: {
       guessedSub: '{{name}} вгадує за {{time}}',

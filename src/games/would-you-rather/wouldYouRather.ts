@@ -47,14 +47,17 @@ export type QuestionBank = Readonly<Record<Category, readonly Pair[]>>
 /** 'a' is the first option (top on a phone, left on a wide screen), 'b' the second. */
 export type Side = 'a' | 'b'
 
-/** How many questions one game asks. */
-export const ROUNDS = [10, 20, 30] as const
-export type Rounds = (typeof ROUNDS)[number]
-export const DEFAULT_ROUNDS: Rounds = 10
+/** How many questions one game asks: any number up to the maximum, or a quick pick. */
+export const ROUND_PRESETS = [10, 20, 30, 50] as const
+export const MAX_ROUNDS = 100
+export const DEFAULT_ROUNDS = 10
 
-export function isRounds(value: unknown): value is Rounds {
-  return ROUNDS.some((rounds) => rounds === value)
+export function isRounds(value: unknown): value is number {
+  return Number.isInteger(value) && Number(value) >= 1 && Number(value) <= MAX_ROUNDS
 }
+
+/** How many questions a game keeps aside to replace skipped ones. */
+const MAX_SPARE = 100
 
 export interface Question {
   category: Category
@@ -65,10 +68,12 @@ export interface Question {
 export interface Game {
   players: readonly string[]
   deck: Question[]
+  /** Questions that replace skipped ones, the next first. */
+  spare: Question[]
   /** The question on screen. Equal to deck.length once the game is over. */
   index: number
-  /** One entry per finished question: each player's side by player index, or null if skipped. */
-  answers: (Side[] | null)[]
+  /** One entry per answered question: each player's side by player index. */
+  answers: Side[][]
   /** Sides picked so far on the question on screen, in turn order. */
   picks: Side[]
   /** Per question, the player indexes in the order they pick. */
@@ -126,12 +131,14 @@ export function startGame(
     }),
   )
   if (questions.length === 0 || players.length < 2) return null
-  const deck = shuffle(questions, random).slice(0, rounds)
+  const shuffled = shuffle(questions, random)
+  const deck = shuffled.slice(0, rounds)
+  const spare = shuffled.slice(rounds, rounds + MAX_SPARE)
   const seats = players.map((_, seat) => seat)
   const orders = deck.map((_, index) =>
     shuffleOrder ? shuffle(seats, random) : seats.map((seat) => (seat + index) % players.length),
   )
-  return { players: [...players], deck, index: 0, answers: [], picks: [], orders }
+  return { players: [...players], deck, spare, index: 0, answers: [], picks: [], orders }
 }
 
 /** Who picks in which turn on question `index`. */
@@ -168,10 +175,20 @@ export function pick(game: Game, side: Side): Game {
   return { ...game, index: game.index + 1, answers: [...game.answers, answer], picks: [] }
 }
 
-/** Nobody answers this question. */
+/**
+ * Swaps the question on screen for another one, so a skip never uses up one of the game's
+ * questions. The skipped one goes to the end of the line, and comes back only if every
+ * other question has been skipped too.
+ */
 export function skip(game: Game): Game {
-  if (isOver(game)) return game
-  return { ...game, index: game.index + 1, answers: [...game.answers, null], picks: [] }
+  const question = currentQuestion(game)
+  if (!question) return game
+  const done = game.deck.slice(0, game.index)
+  const left = game.deck.slice(game.index + 1)
+  const [next, ...spare] = game.spare
+  // With nothing to spare, the skipped question waits behind the ones left in the game.
+  if (!next) return { ...game, deck: [...done, ...left, question], picks: [] }
+  return { ...game, deck: [...done, next, ...left], spare: [...spare, question], picks: [] }
 }
 
 /** Ends the game now. A question that is only partly answered is dropped. */
@@ -179,17 +196,13 @@ export function finish(game: Game): Game {
   return { ...game, deck: game.deck.slice(0, game.index), picks: [] }
 }
 
-function answered(game: Game): Side[][] {
-  return game.answers.filter((answer): answer is Side[] => answer !== null)
-}
-
 export function answeredCount(game: Game): number {
-  return answered(game).length
+  return game.answers.length
 }
 
 /** Every pair of players with the share of questions they answered the same way, most alike first. */
 export function matches(game: Game): Match[] {
-  const answers = answered(game)
+  const { answers } = game
   if (answers.length === 0) return []
   const pairs: Match[] = []
   for (let a = 0; a < game.players.length; a++) {

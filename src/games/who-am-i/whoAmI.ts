@@ -1,4 +1,5 @@
 import type { ScoredPlayer } from '../../players/scoring'
+import { parseOwnWords } from '../shared/ownWords'
 import { shuffle, type RandomSource } from '../shared/shuffle'
 
 /**
@@ -26,8 +27,6 @@ export const TOPICS: readonly Topic[] = [...CATEGORIES, 'custom']
 /** Quick picks for points to win. */
 export const TARGET_PRESETS = [3, 5, 7, 10] as const
 
-export const MAX_CUSTOM_LENGTH = 2000
-export const MAX_WORD_LENGTH = 40
 const MAX_USED = 1000
 
 export type WordLists = Readonly<Record<Category, readonly string[]>>
@@ -58,19 +57,10 @@ export function toggleTopic(settings: Settings, topic: Topic): Settings {
   return { ...settings, topics }
 }
 
-/** Splits the players' own words on commas, semicolons and new lines. */
-export function parseCustom(text: string): string[] {
-  const words = text
-    .split(/[\n,;]+/)
-    .map((word) => word.trim().replace(/\s+/g, ' ').slice(0, MAX_WORD_LENGTH))
-    .filter(Boolean)
-  return [...new Set(words)]
-}
-
 /** Every word the chosen topics offer, without duplicates. */
 export function wordPool(settings: Settings, lists: WordLists): string[] {
   const words = settings.topics.flatMap((topic) =>
-    topic === 'custom' ? parseCustom(settings.custom) : lists[topic],
+    topic === 'custom' ? parseOwnWords(settings.custom) : lists[topic],
   )
   return [...new Set(words)]
 }

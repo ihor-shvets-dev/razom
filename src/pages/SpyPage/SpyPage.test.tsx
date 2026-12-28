@@ -1,5 +1,5 @@
 import { screen, within } from '@testing-library/react'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { renderRoute } from '../../test/renderRoute'
 
 /** Opens Spy with these players on the shared list, at the settings step. */
@@ -133,6 +133,17 @@ describe('SpyPage', () => {
     expect(screen.getByRole('heading', { level: 1, name: 'Налаштування гри' })).toBeInTheDocument()
   })
 
+  it('can deal the cards in a new order, still one for everybody', async () => {
+    const names = ['Оля', 'Петро', 'Іра', 'Максим']
+    const { user } = await openSpy(names)
+    await user.click(screen.getByRole('switch', { name: /Перемішувати щораунду/ }))
+    await user.click(screen.getByRole('button', { name: 'Далі' }))
+    // The first card goes to the second player: a random source of 0 rotates the list.
+    vi.spyOn(crypto, 'getRandomValues').mockImplementation((array) => array)
+    await user.click(screen.getByRole('button', { name: 'Роздати карти' }))
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Петро · 1 з 4')
+  })
+
   it('remembers the settings', async () => {
     const seven = ['А', 'Б', 'В', 'Г', 'Ґ', 'Д', 'Е']
     const first = await openSpy(seven)
@@ -140,7 +151,7 @@ describe('SpyPage', () => {
     first.unmount()
 
     await openSpy(seven)
-    expect(screen.getByRole('status', { name: 'Шпигуни' })).toHaveTextContent('2')
+    expect(screen.getByRole('textbox', { name: 'Шпигуни' })).toHaveValue('2')
   })
 
   it('deals with the Space bar and asks before Esc leaves', async () => {

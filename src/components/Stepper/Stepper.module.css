@@ -29,12 +29,30 @@
 
 .value {
   flex: 1;
+  min-width: 0;
   color: var(--color-accent);
   font-size: 2.5rem;
   font-weight: 900;
   line-height: 1;
   text-align: center;
   font-variant-numeric: tabular-nums;
+}
+
+/* A number to tap and type over: a line under it says so. */
+input.value {
+  min-height: var(--tap-target);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: none;
+  font-family: inherit;
+  text-decoration: underline dotted 2px;
+  text-underline-offset: 0.2em;
+}
+
+input.value:focus {
+  outline: 2px solid var(--color-accent);
+  text-decoration: none;
 }
 
 .presets {

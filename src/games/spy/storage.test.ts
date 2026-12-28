@@ -20,6 +20,7 @@ describe('spy storage', () => {
       players: 9,
       spies: 3,
       categories: ['work' as const, 'travel' as const],
+      shuffleOrder: true,
     }
     saveSpySettings(settings, storage)
     expect(loadSpySettings(storage)).toEqual(settings)
@@ -28,7 +29,7 @@ describe('spy storage', () => {
   it('repairs out-of-range or broken data', () => {
     expect(loadSpySettings(memoryStorage('nope'))).toEqual(defaultSettings)
     expect(loadSpySettings(memoryStorage('{"players":4,"spies":3,"categories":["moon"]}'))).toEqual(
-      { mode: 'classic', players: 4, spies: 1, categories: ['classic'] },
+      { mode: 'classic', players: 4, spies: 1, categories: ['classic'], shuffleOrder: false },
     )
   })
 

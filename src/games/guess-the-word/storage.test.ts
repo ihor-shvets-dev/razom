@@ -16,7 +16,8 @@ describe('guess the word storage', () => {
   it('round-trips the themes, target, decks, scores and the word on the table', () => {
     const storage = memoryStorage()
     const saved = {
-      themes: ['food' as const],
+      themes: ['food' as const, 'own' as const],
+      ownWords: 'Grandma, our cat',
       target: 7,
       decks: { food: [{ word: 'pie', theme: 'food' as const }] },
       players: [

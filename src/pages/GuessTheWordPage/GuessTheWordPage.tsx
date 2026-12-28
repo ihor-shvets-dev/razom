@@ -11,7 +11,7 @@ import { useGuessTheWord } from './useGuessTheWord'
 type Sheet = 'own' | 'host' | 'award' | null
 
 /**
- * Guess the Word: pick players and themes (or type a word in), then guess
+ * Guess the Word: pick players and themes (or type words in), then guess
  * it letter by letter. Whoever guesses the word gets a point.
  */
 export function GuessTheWordPage() {
@@ -20,10 +20,6 @@ export function GuessTheWordPage() {
   const [sheet, setSheet] = useState<Sheet>(null)
   const [step, setStep] = useState<SetupStep>('intro')
   const { round } = game
-
-  const ownWordSheet = sheet === 'own' && (
-    <OwnWordSheet game={game} onClose={() => setSheet(null)} />
-  )
 
   if (game.phase === 'over') {
     const changeSettings = () => {
@@ -36,16 +32,7 @@ export function GuessTheWordPage() {
     return <SetupScreen game={game} step={step} onStep={setStep} />
   }
   if (game.phase === 'setup' || !round) {
-    return (
-      <>
-        <ThemesScreen
-          game={game}
-          onBack={() => setStep('players')}
-          onOwnWord={() => setSheet('own')}
-        />
-        {ownWordSheet}
-      </>
-    )
+    return <ThemesScreen game={game} onBack={() => setStep('players')} />
   }
 
   return (
@@ -57,7 +44,7 @@ export function GuessTheWordPage() {
         onHost={() => setSheet('host')}
         onAward={() => setSheet('award')}
       />
-      {ownWordSheet}
+      {sheet === 'own' && <OwnWordSheet game={game} onClose={() => setSheet(null)} />}
       {sheet === 'host' && (
         <HostSheet round={round} onOwnWord={() => setSheet('own')} onClose={() => setSheet(null)} />
       )}

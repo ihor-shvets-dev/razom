@@ -9,6 +9,7 @@ import { GameIntro } from '../../components/GameIntro/GameIntro'
 import { ModePicker } from '../../components/ModePicker/ModePicker'
 import { PlayerList } from '../../components/PlayerList/PlayerList'
 import { ScreenLayout } from '../../components/ScreenLayout/ScreenLayout'
+import { SettingsColumns } from '../../components/SettingsColumns/SettingsColumns'
 import { SettingsSection } from '../../components/SettingsSection/SettingsSection'
 import { StepHeader } from '../../components/StepHeader/StepHeader'
 import { TargetSetting } from '../../components/TargetSetting/TargetSetting'
@@ -193,13 +194,13 @@ interface SettingsStepProps {
   onEdit: () => void
 }
 
-/** Points to win and the scoring rules on the left, the categories on the right on desktop. */
 function SettingsStep({ game, show, onEdit }: SettingsStepProps) {
   return (
-    <div className={styles.settings}>
-      {show.showFirst && <OptionsColumn game={game} />}
-      {show.showSecond && <Categories game={game} onEdit={onEdit} />}
-    </div>
+    <SettingsColumns
+      show={show}
+      options={<Options game={game} />}
+      categories={<Categories game={game} onEdit={onEdit} />}
+    />
   )
 }
 
@@ -226,12 +227,12 @@ function Categories({ game, onEdit }: { game: WhosCloser; onEdit: () => void }) 
   )
 }
 
-function OptionsColumn({ game }: { game: WhosCloser }) {
+function Options({ game }: { game: WhosCloser }) {
   const { t } = useTranslation()
   const { settings } = game
 
   return (
-    <div className={styles.settingsColumn}>
+    <>
       <TargetSetting
         value={settings.target}
         onChange={(target) => game.updateSettings({ target })}
@@ -259,6 +260,6 @@ function OptionsColumn({ game }: { game: WhosCloser }) {
           />
         </SettingsSection>
       )}
-    </div>
+    </>
   )
 }

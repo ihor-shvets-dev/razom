@@ -215,13 +215,6 @@
 }
 
 /* Settings: the options and the categories, one column on a phone. */
-.settings,
-.settingsColumn {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-}
-
 .unit {
   margin-left: 0.4em;
   color: var(--color-text-muted);
@@ -541,17 +534,6 @@
   }
 
   /* Settings: the options on the left, the categories on the right, both the same height. */
-  .settings {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
-    align-items: stretch;
-    gap: var(--space-6);
-  }
-
-  .settingsColumn > :last-child {
-    flex: 1;
-  }
-
   /*
    * While players answer, the round is one centred block. On the reveal, the scores
    * join in a column on the right, like every other game. The top bar spans both.

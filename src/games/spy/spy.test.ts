@@ -36,6 +36,7 @@ describe('spy settings', () => {
         players: 3,
         spies: 1,
         categories: [],
+        shuffleOrder: false,
       },
     )
     expect(
@@ -95,6 +96,7 @@ describe('dealing', () => {
       players: 7,
       spies: 2,
       categories: LOCATION_CATEGORIES,
+      shuffleOrder: false,
     }
     for (let i = 0; i < 200; i++) {
       const result = deal(settings, Math.random)

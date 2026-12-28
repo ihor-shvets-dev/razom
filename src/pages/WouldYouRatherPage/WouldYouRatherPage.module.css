@@ -33,21 +33,6 @@
 }
 
 /* Settings: the question count above the categories. */
-.settings,
-.options {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-6);
-}
-
-/* Desktop: the question count and the order side by side, as two equal cards. */
-@media (min-width: 64rem) {
-  .options {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
 /* Play: inside the app like every game, a stack of cards, each with two halves */
 
 .play {

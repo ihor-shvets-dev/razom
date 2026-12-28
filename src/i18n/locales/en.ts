@@ -91,6 +91,12 @@ export const en = {
     changeSettings: 'Change settings',
     rules: 'Rules',
     difficulty: 'Word difficulty',
+    /** A category for the players' own list of words. */
+    ownWords: {
+      name: 'Your own words',
+      placeholder: 'Grandma, Our cat Whiskers, The cottage…',
+      hint: 'Separate words with commas or new lines.',
+    },
     shuffle: {
       label: 'Shuffle every round',
       on: 'A new order of players each round',
@@ -511,16 +517,17 @@ export const en = {
   guessTheWord: {
     tagline: 'Call out letters to open the hidden word. Whoever names it first scores a point.',
     categoriesTitle: 'Categories',
-    noCategories: 'Pick at least one category.',
+    errors: {
+      noCategories: 'Pick at least one category.',
+      noOwnWords: 'Type your own words or turn that category off.',
+      badOwnWords: 'These won’t work: {{words}}. Use 2 to 30 letters, without numbers or signs.',
+    },
     players: {
       start: 'Start game',
       whoGuessed: 'Who guessed it?',
       end: 'End game',
     },
-    ownWord: {
-      title: 'Your own word',
-      name: 'Make up a word',
-    },
+    ownWord: 'Your own word',
     pickLetter: 'Letter',
     hideLetters: 'Hide the letters',
     themes: {
@@ -534,7 +541,7 @@ export const en = {
       school: 'School',
       clothes: 'Clothes',
       space: 'Space',
-      own: 'the host’s word',
+      own: 'Your own words',
     },
     theme: 'Category: <b>{{theme}}</b> · Letters: <b>{{count}}</b>',
     misses: 'Misses',
@@ -581,9 +588,6 @@ export const en = {
       'Everyone sees the word except you. Ask questions they can only answer “yes” or “no”. The fastest guess of each round scores a point.',
     setup: {
       topics: 'Categories',
-      customLabel: 'Your words',
-      customPlaceholder: 'Grandma, Our cat Whiskers, The cottage…',
-      customHint: 'Separate words with commas or new lines.',
       start: 'Start the game',
       noTopics: 'Pick at least one category.',
       noWords: 'Add your own words or pick another category.',
@@ -609,7 +613,6 @@ export const en = {
       famous: 'Famous Ukrainians',
       sports: 'Sports',
       countries: 'Countries',
-      custom: 'Your own words',
     },
     result: {
       guessedSub: '{{name}} guessed it in {{time}}',

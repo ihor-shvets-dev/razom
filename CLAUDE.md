@@ -29,8 +29,8 @@ npm run build        # production build with service worker
 - `src/pages/<Name>Page/` holds one screen each: `Name.tsx`, `Name.module.css`, `Name.test.tsx`.
 - `src/components/<Name>/` holds reusable UI, same file layout as pages.
 - Setup and menu screens are built from shared blocks, never per-game copies: `ScreenLayout`,
-  `StepHeader`, `GameIntro`, `SettingsSection`, `Stepper`, `OptionGroup`, `Toggle`,
-  `CategoryPicker`, `TextField`, `FormError`, `Button`, `ActionBar` and `PlayerList`.
+  `StepHeader`, `GameIntro`, `SettingsColumns`, `SettingsSection`, `Stepper`, `OptionGroup`, `Toggle`,
+  `DifficultySetting`, `CategoryPicker`, `OwnWordsField`, `TextField`, `FormError`, `Button`, `ActionBar` and `PlayerList`.
   A word on a game's card is always a `CardWord`, which sizes it so it never breaks.
   There is no rules block: a game explains itself in one or two plain sentences in its
   tagline, and per mode in the mode's description. Shared strings live
@@ -64,7 +64,8 @@ npm run build        # production build with service worker
 - **Desktop is balanced and centred.** From `64rem` wide, screens stay centred at a
   comfortable width (`--content-max-width`, `--wide-max-width`, `--page-max-width`), never
   stretched edge to edge. One column when the content fits; two only when they are real
-  halves (a game and its `ScoreBoard side`, a winner and the table). Every screen should
+  halves (a game and its `ScoreBoard side`, a winner and the table, settings on the left and
+  their categories on the right with `SettingsColumns`). Every screen should
   fit 1440×790 (a MacBook Air browser window) without scrolling; the root font size in
   `global.css` follows the window's height, so sizes in rem keep fitting. On a phone, settings that
   don't fit (settings plus categories) split into two steps with `useSplitSettings`. Each

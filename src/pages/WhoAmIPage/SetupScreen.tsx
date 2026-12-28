@@ -3,24 +3,23 @@ import { useTranslation } from 'react-i18next'
 import { Button } from '../../components/Button/Button'
 import { CategoryPicker } from '../../components/CategoryPicker/CategoryPicker'
 import { FormError } from '../../components/FormError/FormError'
+import { OwnWordsField } from '../../components/OwnWordsField/OwnWordsField'
 import { PlayerList } from '../../components/PlayerList/PlayerList'
 import { ScreenLayout } from '../../components/ScreenLayout/ScreenLayout'
+import { SettingsColumns } from '../../components/SettingsColumns/SettingsColumns'
 import { SettingsSection } from '../../components/SettingsSection/SettingsSection'
 import { StepHeader } from '../../components/StepHeader/StepHeader'
 import { TargetSetting } from '../../components/TargetSetting/TargetSetting'
-import { TextField } from '../../components/TextField/TextField'
 import { Toggle } from '../../components/Toggle/Toggle'
 import { useSplitSettings } from '../../hooks/useSplitSettings'
 import { MAX_PLAYERS, type PlayersError } from '../../players/players'
 import {
   CATEGORIES,
-  MAX_CUSTOM_LENGTH,
   TARGET_PRESETS,
   TOPICS,
   type Category,
   type SetupError,
 } from '../../games/who-am-i/whoAmI'
-import styles from './WhoAmIPage.module.css'
 import { MIN_PLAYERS, type SetupStep, type WhoAmI } from './useWhoAmI'
 
 const TOPIC_EMOJI: Readonly<Record<Category, string>> = {
@@ -98,21 +97,22 @@ export function SetupScreen({ game, step }: { game: WhoAmI; step: SetupStep }) {
         />
       )}
       {step === 'settings' && (
-        <div className={styles.settings}>
-          {split.showFirst && <OptionsColumn game={game} />}
-          {split.showSecond && <TopicsColumn game={game} onEdit={() => setError(null)} />}
-        </div>
+        <SettingsColumns
+          show={split}
+          options={<Options game={game} />}
+          categories={<Topics game={game} onEdit={() => setError(null)} />}
+        />
       )}
     </ScreenLayout>
   )
 }
 
-function TopicsColumn({ game, onEdit }: { game: WhoAmI; onEdit: () => void }) {
+function Topics({ game, onEdit }: { game: WhoAmI; onEdit: () => void }) {
   const { t } = useTranslation()
   const { settings, update } = game
 
   return (
-    <div className={styles.settingsColumn}>
+    <>
       <CategoryPicker
         title={t('whoAmI.setup.topics')}
         items={CATEGORIES.map((topic) => ({
@@ -123,7 +123,7 @@ function TopicsColumn({ game, onEdit }: { game: WhoAmI; onEdit: () => void }) {
         extras={[
           {
             id: 'custom',
-            name: t('whoAmI.topics.custom'),
+            name: t('ui.ownWords.name'),
             emoji: '✍️',
           },
         ]}
@@ -134,29 +134,24 @@ function TopicsColumn({ game, onEdit }: { game: WhoAmI; onEdit: () => void }) {
         }}
       />
       {settings.topics.includes('custom') && (
-        <TextField
-          multiline
-          label={t('whoAmI.setup.customLabel')}
-          hint={t('whoAmI.setup.customHint')}
-          maxLength={MAX_CUSTOM_LENGTH}
-          placeholder={t('whoAmI.setup.customPlaceholder')}
+        <OwnWordsField
           value={settings.custom}
-          onChange={(event) => {
+          onChange={(custom) => {
             onEdit()
-            update({ ...settings, custom: event.target.value })
+            update({ ...settings, custom })
           }}
         />
       )}
-    </div>
+    </>
   )
 }
 
-function OptionsColumn({ game }: { game: WhoAmI }) {
+function Options({ game }: { game: WhoAmI }) {
   const { t } = useTranslation()
   const { settings, update } = game
 
   return (
-    <div className={styles.settingsColumn}>
+    <>
       <TargetSetting
         value={settings.target}
         presets={TARGET_PRESETS}
@@ -170,6 +165,6 @@ function OptionsColumn({ game }: { game: WhoAmI }) {
           onChange={(shuffleOrder) => update({ ...settings, shuffleOrder })}
         />
       </SettingsSection>
-    </div>
+    </>
   )
 }

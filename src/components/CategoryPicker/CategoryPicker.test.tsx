@@ -16,7 +16,7 @@ function Picker({ initial }: { initial: Id[] }) {
     <CategoryPicker
       title="Категорії"
       items={ITEMS}
-      extras={[{ id: 'own', name: 'Свої слова', emoji: '✍️' }]}
+      extras={[{ id: 'own', name: 'Власні слова', emoji: '✍️' }]}
       selected={selected}
       onChange={setSelected}
     />
@@ -44,7 +44,7 @@ describe('CategoryPicker', () => {
 
     await user.click(screen.getByRole('button', { name: 'Зняти всі' }))
     expect(screen.getByRole('button', { name: /Тварини/ })).toHaveAttribute('aria-pressed', 'false')
-    expect(screen.getByRole('button', { name: /Свої слова/ })).toHaveAttribute(
+    expect(screen.getByRole('button', { name: /Власні слова/ })).toHaveAttribute(
       'aria-pressed',
       'false',
     )

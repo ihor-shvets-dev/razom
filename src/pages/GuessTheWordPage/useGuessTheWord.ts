@@ -8,10 +8,11 @@ import {
   guess,
   guessWhole,
   MIN_PLAYERS,
+  sortOwnWords,
   startRound,
   type Alphabet,
   type Round,
-  type ThemeId,
+  type Theme,
   type WordBank,
 } from '../../games/guess-the-word/guessTheWord'
 import { loadGuessTheWord, saveGuessTheWord, type Saved } from '../../games/guess-the-word/storage'
@@ -30,9 +31,12 @@ export function useGuessTheWord() {
   const { t, i18n } = useTranslation()
   const language = isSupportedLanguage(i18n.language) ? i18n.language : DEFAULT_LANGUAGE
   const alphabet = ALPHABETS[language]
-  const bank = WORDS[language]
-  const [saved, setSaved] = useState<Saved>(() => resume(loadGuessTheWord(), bank, alphabet))
+  const [saved, setSaved] = useState<Saved>(() =>
+    resume(loadGuessTheWord(), WORDS[language], alphabet),
+  )
   const { round } = saved
+  const own = sortOwnWords(saved.ownWords, alphabet)
+  const bank: WordBank = { ...WORDS[language], own: own.good }
   const roster = usePlayers(MIN_PLAYERS)
 
   useEffect(() => saveGuessTheWord(saved), [saved])
@@ -54,15 +58,24 @@ export function useGuessTheWord() {
   return {
     alphabet,
     language,
-    bank,
     round,
     players: saved.players ?? [],
     themes: saved.themes,
+    ownWords: saved.ownWords,
+    /** What keeps the chosen categories from starting a game, if anything does. */
+    themesError: checkThemes(saved.themes, own),
     target: saved.target,
     phase,
     setTarget: (target: number) =>
       setSaved((current) => ({ ...current, target: clampTarget(target) })),
-    setThemes: (themes: ThemeId[]) => setSaved((current) => ({ ...current, themes })),
+    setThemes: (themes: Theme[]) => setSaved((current) => ({ ...current, themes })),
+    /** A changed list is dealt afresh, so new words come up at once. */
+    setOwnWords: (ownWords: string) =>
+      setSaved((current) => ({
+        ...current,
+        ownWords,
+        decks: { ...current.decks, own: undefined },
+      })),
     checkNames: (): PlayersError | null => checkPlayers(names(), MAX_PLAYERS),
     /** Starts scoring with the current players and deals the first word. */
     start: () => {
@@ -108,8 +121,20 @@ export type GuessTheWord = ReturnType<typeof useGuessTheWord>
  * A game in progress goes on with the word on the table. If there is none, or it can't be
  * typed since the language changed, a new one is dealt.
  */
-function resume(saved: Saved, bank: WordBank, alphabet: Alphabet): Saved {
+function resume(saved: Saved, words: WordBank, alphabet: Alphabet): Saved {
   const { players, round } = saved
   if (players === null || (round && checkOwnWord(round.word, alphabet) === null)) return saved
+  const bank = { ...words, own: sortOwnWords(saved.ownWords, alphabet).good }
   return { ...saved, ...drawFromThemes(saved.decks, saved.themes, bank) }
+}
+
+function checkThemes(
+  themes: readonly Theme[],
+  own: { good: string[]; bad: string[] },
+): { code: 'noCategories' | 'noOwnWords' | 'badOwnWords'; words: string } | null {
+  const words = own.bad.join(', ')
+  if (themes.length === 0) return { code: 'noCategories', words }
+  if (!themes.includes('own')) return null
+  if (own.bad.length > 0) return { code: 'badOwnWords', words }
+  return own.good.length === 0 ? { code: 'noOwnWords', words } : null
 }

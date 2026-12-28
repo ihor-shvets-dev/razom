@@ -15,8 +15,8 @@ export const en = {
     heroTitle: 'Spend time <brand>razom</brand>',
     heroSubtitle: 'Games for family evenings and nights with friends.',
     devices: {
-      phone: 'Best on a phone',
-      any: 'Phone or computer',
+      phone: 'Best on a phone, worst on a computer',
+      desktop: 'Best on a computer, worst on a phone',
     },
   },
   games: {

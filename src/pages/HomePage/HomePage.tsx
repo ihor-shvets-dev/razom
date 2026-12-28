@@ -8,9 +8,10 @@ import { useMediaQuery } from '../../hooks/useMediaQuery'
 import { DESKTOP_SCREEN } from '../../layout/screens'
 import styles from './HomePage.module.css'
 
-const DEVICE_ICONS: Record<Device, IconName[]> = {
-  phone: ['phone'],
-  any: ['phone', 'desktop'],
+/** Each group's screens from best to worst: green, yellow and red, like a traffic light. */
+const SCREENS_BEST_FIRST: Record<Device, IconName[]> = {
+  phone: ['phone', 'tablet', 'desktop'],
+  desktop: ['desktop', 'tablet', 'phone'],
 }
 
 export function HomePage() {
@@ -32,19 +33,15 @@ export function HomePage() {
 
       <div className={styles.groups}>
         {gamesByDevice(isDesktop ? DESKTOP_FIRST : undefined).map(({ device, games }) => (
-          <section
-            key={device}
-            aria-labelledby={`games-${device}`}
-            className={styles.group}
-            data-device={device}
-          >
-            <h2 id={`games-${device}`} className={styles.groupTitle}>
-              <span className={styles.icons}>
-                {DEVICE_ICONS[device].map((name) => (
-                  <Icon key={name} name={name} size={18} />
-                ))}
-              </span>
-              {t(`home.devices.${device}`)}
+          <section key={device} aria-labelledby={`games-${device}`} className={styles.group}>
+            <h2
+              id={`games-${device}`}
+              className={styles.groupTitle}
+              aria-label={t(`home.devices.${device}`)}
+            >
+              {SCREENS_BEST_FIRST[device].map((name) => (
+                <Icon key={name} name={name} size={28} />
+              ))}
             </h2>
             <ul className={styles.list}>
               {games.map((game) => (

@@ -88,6 +88,7 @@ export const uk: Translation = {
     playAgain: 'Грати ще раз',
     changeSettings: 'Змінити налаштування',
     rules: 'Правила',
+    difficulty: 'Складність слів',
     shuffle: {
       label: 'Перемішувати щораунду',
       on: 'Щоразу новий порядок гравців',
@@ -159,7 +160,6 @@ export const uk: Translation = {
         description: 'Команди ходять по черзі на час. Кожне вгадане слово — бал команді.',
       },
     },
-    difficulty: 'Складність слів',
     difficulties: {
       easy: { name: 'Легкі', example: 'кіт, жаба, риба' },
       medium: { name: 'Середні', example: 'маяк, шпигун, свобода' },
@@ -392,7 +392,6 @@ export const uk: Translation = {
       full: 'Максимум — 6 команд.',
     },
     settings: {
-      difficulty: 'Складність слів',
       difficulties: {
         easy: { name: 'Легкі', example: 'кіт, м’яч, торт' },
         medium: { name: 'Середні', example: 'маяк, караоке, свобода' },

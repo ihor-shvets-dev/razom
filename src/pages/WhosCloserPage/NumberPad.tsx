@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next'
+import { Icon } from '../../components/Icon/Icon'
 import type { PadKey } from '../../games/whos-closer/numberInput'
 import { useKeyboard } from '../../hooks/useKeyboard'
 import { KeyboardHints } from '../../components/KeyboardHints/KeyboardHints'
@@ -41,7 +42,7 @@ export function NumberPad({ onKey, onConfirm, confirmLabel, canConfirm, onPass }
       aria-label={label}
       onClick={() => onKey(value)}
     >
-      {value === '.' ? decimalSign : value}
+      {value === '⌫' ? <Icon name="erase" size={28} /> : value === '.' ? decimalSign : value}
     </button>
   )
 
@@ -72,7 +73,7 @@ export function NumberPad({ onKey, onConfirm, confirmLabel, canConfirm, onPass }
           disabled={!canConfirm}
           onClick={onConfirm}
         >
-          {confirmLabel} ✓
+          {confirmLabel} <Icon name="check" />
         </button>
       </div>
       <KeyboardHints

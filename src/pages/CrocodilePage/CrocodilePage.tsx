@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { AnswerButtons } from '../../components/AnswerButtons/AnswerButtons'
 import { Button } from '../../components/Button/Button'
 import { CardWord } from '../../components/CardWord/CardWord'
+import { DifficultySetting } from '../../components/DifficultySetting/DifficultySetting'
 import { FlipCard } from '../../components/FlipCard/FlipCard'
 import { FormError } from '../../components/FormError/FormError'
 import { GameArt } from '../../components/GameArt/GameArt'
@@ -11,15 +12,13 @@ import { GameTopBar } from '../../components/GameTopBar/GameTopBar'
 import { GameResults } from '../../components/GameResults/GameResults'
 import { KeyboardHints } from '../../components/KeyboardHints/KeyboardHints'
 import { ModePicker } from '../../components/ModePicker/ModePicker'
-import { OptionGroup } from '../../components/OptionGroup/OptionGroup'
 import { PickPlayerSheet } from '../../components/PickPlayerSheet/PickPlayerSheet'
 import { PlayerList } from '../../components/PlayerList/PlayerList'
 import { ScreenLayout } from '../../components/ScreenLayout/ScreenLayout'
 import { ScoreBoard } from '../../components/ScoreBoard/ScoreBoard'
-import { SettingsSection } from '../../components/SettingsSection/SettingsSection'
 import { StepHeader } from '../../components/StepHeader/StepHeader'
 import { TargetSetting } from '../../components/TargetSetting/TargetSetting'
-import { DIFFICULTIES, MIN_PLAYERS, type Mode } from '../../games/crocodile/crocodile'
+import { MIN_PLAYERS, type Mode } from '../../games/crocodile/crocodile'
 import { useKeyboard } from '../../hooks/useKeyboard'
 import { MAX_PLAYERS, type PlayersError } from '../../players/players'
 import { TeamRounds } from '../AliasPage/AliasPage'
@@ -51,7 +50,7 @@ export function CrocodilePage() {
 }
 
 const MODES = [
-  { value: 'players', emoji: '🙋‍♂️' },
+  { value: 'players', emoji: '🥇' },
   { value: 'teams', emoji: '⏱️' },
 ] as const satisfies readonly { value: Mode; emoji: string }[]
 
@@ -130,18 +129,11 @@ function SetupScreen({ game, step, onStep }: SetupScreenProps) {
         }
       >
         <TargetSetting value={game.state.target} onChange={game.setTarget} />
-        <SettingsSection title={t('crocodile.difficulty')}>
-          <OptionGroup
-            label={t('crocodile.difficulty')}
-            value={game.state.difficulty}
-            options={DIFFICULTIES.map((difficulty) => ({
-              value: difficulty,
-              label: t(`crocodile.difficulties.${difficulty}.name`),
-              note: t(`crocodile.difficulties.${difficulty}.example`),
-            }))}
-            onChange={game.setDifficulty}
-          />
-        </SettingsSection>
+        <DifficultySetting
+          value={game.state.difficulty}
+          texts="crocodile.difficulties"
+          onChange={game.setDifficulty}
+        />
       </ScreenLayout>
     )
   }

@@ -1,5 +1,6 @@
 import { useCallback, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Icon } from '../../components/Icon/Icon'
 import { formatInput, parseInput, pressKey, type PadKey } from '../../games/whos-closer/numberInput'
 import { currentPlayer, type Game } from '../../games/whos-closer/whosCloser'
 import { NumberPad } from './NumberPad'
@@ -42,7 +43,7 @@ export function AnswerScreen({ game, actions }: { game: Game; actions: WhosClose
           <span className={styles.pill}>{question.category}</span>
           {game.turn === 0 && game.question?.kind === 'bank' && (
             <button type="button" className={styles.chipButton} onClick={actions.swapQuestion}>
-              ↻ {t('whosCloser.answer.swap')}
+              <Icon name="refresh" size={18} /> {t('whosCloser.answer.swap')}
             </button>
           )}
         </div>
@@ -94,7 +95,7 @@ export function AuthorScreen({ game, actions }: { game: Game; actions: WhosClose
     if (value !== null) actions.setOwnQuestion(text, value)
   }, [value, text, actions])
 
-  const masked = '✱'.repeat(Math.max(1, input.replace(/\D/g, '').length))
+  const masked = '•'.repeat(Math.max(1, input.replace(/\D/g, '').length))
 
   return (
     <div className={styles.answer}>
@@ -104,7 +105,7 @@ export function AuthorScreen({ game, actions }: { game: Game; actions: WhosClose
             className={`${styles.avatar} ${styles['avatar-md']} ${styles.ownAvatar}`}
             aria-hidden="true"
           >
-            ✎
+            <Icon name="edit" />
           </span>
           <p className={styles.whoName}>
             <span className={styles.muted}>{t('whosCloser.author.title')}</span>{' '}

@@ -13,6 +13,7 @@ import {
   recolorTeam,
   removePlayer,
   renamePlayer,
+  reorderPlayer,
   setPlayerCount,
   splitIntoTeams,
   teamLineups,
@@ -98,6 +99,15 @@ describe('roster', () => {
     expect(moved.teams[0]?.members).not.toContain(id)
     expect(moved.teams[1]?.members.at(-1)).toBe(id)
     expect(benchedPlayers(movePlayer(roster, id, null)).map((player) => player.id)).toEqual([id])
+  })
+
+  it('moves a player to another place in the list and keeps their team', () => {
+    const roster = splitIntoTeams(padRoster(DEFAULT_ROSTER, 4), 2, ['Сови', 'Лиси'])
+    const ids = (current: typeof roster) => current.players.map((player) => player.id)
+    expect(ids(reorderPlayer(roster, 1, 2))).toEqual([2, 3, 1, 4])
+    expect(ids(reorderPlayer(roster, 4, 0))).toEqual([4, 1, 2, 3])
+    expect(reorderPlayer(roster, 4, 0).teams).toEqual(roster.teams)
+    expect(reorderPlayer(roster, 99, 0)).toBe(roster)
   })
 
   it('takes a removed player out of their team too', () => {

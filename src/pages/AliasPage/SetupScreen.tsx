@@ -2,8 +2,6 @@ import type { CSSProperties, ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { Button } from '../../components/Button/Button'
-import { useRoster } from '../../components/PlayerList/usePlayers'
-import { hasTeams } from '../../players/roster'
 import { DifficultySetting } from '../../components/DifficultySetting/DifficultySetting'
 import { GameArt } from '../../components/GameArt/GameArt'
 import { GameIntro } from '../../components/GameIntro/GameIntro'
@@ -13,6 +11,7 @@ import { ScreenLayout } from '../../components/ScreenLayout/ScreenLayout'
 import { SettingsSection } from '../../components/SettingsSection/SettingsSection'
 import { StepHeader } from '../../components/StepHeader/StepHeader'
 import { TargetSetting } from '../../components/TargetSetting/TargetSetting'
+import { TeamsEditor } from '../../components/TeamsEditor/TeamsEditor'
 import { Toggle } from '../../components/Toggle/Toggle'
 import { useSplitSettings, type SplitSettings } from '../../hooks/useSplitSettings'
 import {
@@ -48,9 +47,12 @@ export function SetupScreen({ alias, intro }: SetupScreenProps) {
     alias.goTo(next)
   }
 
+  const width =
+    step === 'settings' ? 'columns' : step === 'teams' && alias.usesRoster ? 'wide' : 'column'
+
   return (
     <ScreenLayout
-      width={step === 'settings' ? 'columns' : 'column'}
+      width={width}
       header={
         step !== 'home' && (
           <StepHeader
@@ -92,22 +94,32 @@ export function AliasIntro() {
   )
 }
 
+/**
+ * The saved teams, ready to rename, shuffle and move players around in. Without any, a
+ * plain list of team names, so a quick game needs no player names.
+ */
 function TeamsStep({ alias }: { alias: Alias }) {
   const { t } = useTranslation()
+  if (!alias.usesRoster) return <TeamNames alias={alias} />
+  return (
+    <>
+      <TeamsEditor roster={alias.roster} inGame />
+      <Link className={styles.playersLink} to="/players">
+        {t('teams.editPlayers')}
+      </Link>
+    </>
+  )
+}
+
+function TeamNames({ alias }: { alias: Alias }) {
+  const { t } = useTranslation()
   const { teams } = alias
-  const roster = useRoster()
 
   return (
     <>
-      {hasTeams(roster) ? (
-        <Button variant="secondary" onClick={() => alias.takeSavedTeams(roster)}>
-          {t('alias.teams.fromPlayers', { count: roster.teams.length })}
-        </Button>
-      ) : (
-        <Link className={styles.playersLink} to="/players?tab=teams">
-          {t('alias.teams.splitPlayers')}
-        </Link>
-      )}
+      <Link className={styles.playersLink} to="/players?tab=teams">
+        {t('alias.teams.splitPlayers')}
+      </Link>
       <ul className={styles.teamList}>
         {teams.map((team, index) => {
           const number = index + 1
@@ -127,9 +139,6 @@ function TeamsStep({ alias }: { alias: Alias }) {
                 aria-label={t('alias.teams.label', { number })}
                 onChange={(event) => alias.renameTeam(index, event.target.value)}
               />
-              {team.members && team.members.length > 0 && (
-                <p className={styles.members}>{team.members.join(', ')}</p>
-              )}
               <button
                 type="button"
                 className={styles.miniButton}

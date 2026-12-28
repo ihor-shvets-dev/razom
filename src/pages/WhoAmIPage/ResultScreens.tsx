@@ -56,7 +56,7 @@ export function WinnerScreen({ game, match }: { game: WhoAmI; match: Match }) {
     : `${t('results.rounds', { count: laps })} · ${t('results.endedEarly')}`
 
   return (
-    <section className={styles.screen}>
+    <section className={`${styles.screen} ${styles.winner}`}>
       <GameResults
         players={scoreboard(match)}
         note={note}

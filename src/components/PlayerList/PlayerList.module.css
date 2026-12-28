@@ -29,6 +29,32 @@
   gap: var(--space-2);
 }
 
+/* Drag it to reorder the players. The page doesn't scroll under a finger that starts here. */
+.handle {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 3rem;
+  margin-inline: calc(-1 * var(--space-1));
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: grab;
+  touch-action: none;
+}
+
+.player[data-dragging] {
+  opacity: 0.7;
+}
+
+.player[data-dragging] .handle {
+  color: var(--color-accent);
+  cursor: grabbing;
+}
+
 /* The player's colour: a tap opens the palette under the row. */
 .color {
   flex: none;

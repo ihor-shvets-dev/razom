@@ -99,6 +99,7 @@
   color: var(--color-text);
   font: inherit;
   font-weight: 900;
+  text-overflow: ellipsis;
 }
 
 .teamName:hover {
@@ -215,4 +216,33 @@
   font-size: var(--text-sm);
   font-weight: 800;
   cursor: pointer;
+}
+
+/* On a phone every block simply follows the one before it. */
+.stack,
+.columns,
+.controls,
+.board {
+  display: contents;
+}
+
+/* Desktop: how to split on the left, the teams on the right. */
+@media (min-width: 64rem) {
+  .columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+    align-items: start;
+    gap: var(--space-6);
+  }
+
+  .columns > .controls,
+  .columns > .board {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .columns .circles {
+    align-self: center;
+  }
 }

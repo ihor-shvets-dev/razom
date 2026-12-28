@@ -16,7 +16,7 @@ export const ALIAS_STORAGE_KEY = 'razom.alias'
 
 export type SetupStep = 'home' | 'teams' | 'settings'
 
-export type TeamDraft = Pick<Team, 'name' | 'color' | 'members'>
+export type TeamDraft = Pick<Team, 'name' | 'color'>
 
 /**
  * What survives a reload: the setup, the game between rounds and the words
@@ -88,13 +88,7 @@ function parseTeams(value: unknown): TeamDraft[] | null {
   if (!Array.isArray(value) || value.length < MIN_TEAMS || value.length > MAX_TEAMS) return null
   const teams = value.flatMap((team: unknown) =>
     isRecord(team) && typeof team.name === 'string' && isColor(team.color)
-      ? [
-          {
-            name: team.name,
-            color: team.color,
-            ...(isStringArray(team.members) && { members: team.members }),
-          },
-        ]
+      ? [{ name: team.name, color: team.color }]
       : [],
   )
   return teams.length === value.length ? teams : null

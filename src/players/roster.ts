@@ -110,6 +110,15 @@ export function removePlayer(roster: Roster, id: number): Roster {
   }
 }
 
+/** Moves a player to another place in the list, which is the order they sit and play in. */
+export function reorderPlayer(roster: Roster, id: number, index: number): Roster {
+  const player = roster.players.find((current) => current.id === id)
+  if (!player) return roster
+  const players = roster.players.filter((current) => current.id !== id)
+  players.splice(Math.max(0, index), 0, player)
+  return { ...roster, players }
+}
+
 /** Players who are in no team yet, e.g. added after the split. */
 export function benchedPlayers(roster: Roster): Player[] {
   const placed = new Set(roster.teams.flatMap((team) => team.members))

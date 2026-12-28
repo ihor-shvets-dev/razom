@@ -49,9 +49,11 @@ interface Drag {
 interface TeamsEditorProps {
   roster: Roster
   /**
-   * A game that always plays this many teams, inside its own setup: the count can't
-   * change, the teams can't be cleared, and the header circles are left out.
+   * Inside a game's setup rather than on the players screen: the header circles are left
+   * out, and the teams, which other games use too, can't be deleted.
    */
+  inGame?: boolean
+  /** A game that always plays this many teams, so the count can't change. */
   fixedCount?: number
 }
 
@@ -59,7 +61,7 @@ interface TeamsEditorProps {
  * Splits the players into teams: pick how many, deal them at random, then move
  * people around by dragging them, or by tapping a player and then "Move here".
  */
-export function TeamsEditor({ roster, fixedCount }: TeamsEditorProps) {
+export function TeamsEditor({ roster, inGame = false, fixedCount }: TeamsEditorProps) {
   const { t, i18n } = useTranslation()
   const language = isSupportedLanguage(i18n.language) ? i18n.language : DEFAULT_LANGUAGE
   const [count, setCount] = useState(fixedCount ?? Math.max(MIN_TEAMS, roster.teams.length))
@@ -157,125 +159,134 @@ export function TeamsEditor({ roster, fixedCount }: TeamsEditorProps) {
 
   return (
     <>
-      {teams.length > 0 && fixedCount === undefined && (
-        <PlayerCircles
-          className={styles.circles}
-          colors={teams.map((team) => colorToken(team.color))}
-        />
-      )}
-
-      {fixedCount === undefined && (
-        <SettingsSection title={t('teams.count')}>
-          <OptionGroup
-            label={t('teams.count')}
-            value={Math.min(count, maxTeams)}
-            options={Array.from({ length: maxTeams - MIN_TEAMS + 1 }, (_, index) => ({
-              value: MIN_TEAMS + index,
-              label: String(MIN_TEAMS + index),
-            }))}
-            onChange={(next) => {
-              setCount(next)
-              if (teams.length > 0) split(next)
-            }}
-          />
-        </SettingsSection>
-      )}
-
-      <div className={styles.actions}>
-        <div className={styles.actionRow}>
-          <Button variant="secondary" onClick={() => split(Math.min(count, maxTeams))}>
-            <Icon name={teams.length > 0 ? 'refresh' : 'dice'} size={ACTION_ICON} />
-            {teams.length > 0 ? t('teams.reshuffle') : t('teams.split')}
-          </Button>
-          {teams.length > 0 && (
-            <Button variant="secondary" onClick={randomNames}>
-              <Icon name="dice" size={ACTION_ICON} />
-              {t('teams.randomNames')}
-            </Button>
+      <div className={teams.length > 0 && fixedCount === undefined ? styles.columns : styles.stack}>
+        <div className={styles.controls}>
+          {teams.length > 0 && !inGame && (
+            <PlayerCircles
+              className={styles.circles}
+              colors={teams.map((team) => colorToken(team.color))}
+            />
           )}
-        </div>
-      </div>
 
-      {teams.length > 0 && (
-        <>
-          <p className={styles.hint}>{t('teams.dragHint')}</p>
-          <div className={styles.teams}>
-            {teams.map((team, index) => {
-              const number = index + 1
-              const label = team.name.trim() || t('teams.placeholder', { number })
-              const open = picking === index
-              return (
+          {fixedCount === undefined && (
+            <SettingsSection title={t('teams.count')}>
+              <OptionGroup
+                label={t('teams.count')}
+                value={Math.min(count, maxTeams)}
+                options={Array.from({ length: maxTeams - MIN_TEAMS + 1 }, (_, index) => ({
+                  value: MIN_TEAMS + index,
+                  label: String(MIN_TEAMS + index),
+                }))}
+                onChange={(next) => {
+                  setCount(next)
+                  if (teams.length > 0) split(next)
+                }}
+              />
+            </SettingsSection>
+          )}
+
+          <div className={styles.actions}>
+            <div className={styles.actionRow}>
+              <Button variant="secondary" onClick={() => split(Math.min(count, maxTeams))}>
+                <Icon name={teams.length > 0 ? 'refresh' : 'dice'} size={ACTION_ICON} />
+                {teams.length > 0 ? t('teams.reshuffle') : t('teams.split')}
+              </Button>
+              {teams.length > 0 && (
+                <Button variant="secondary" onClick={randomNames}>
+                  <Icon name="dice" size={ACTION_ICON} />
+                  {t('teams.randomNames')}
+                </Button>
+              )}
+            </div>
+          </div>
+
+          {teams.length > 0 && <p className={styles.hint}>{t('teams.dragHint')}</p>}
+        </div>
+
+        {teams.length > 0 && (
+          <div className={styles.board}>
+            <div className={styles.teams}>
+              {teams.map((team, index) => {
+                const number = index + 1
+                const label = team.name.trim() || t('teams.placeholder', { number })
+                const open = picking === index
+                return (
+                  <section
+                    key={index}
+                    className={styles.team}
+                    style={{ '--team': colorToken(team.color) } as CSSProperties}
+                    data-target={index}
+                    data-over={drag?.over === index ? '' : undefined}
+                    aria-label={label}
+                  >
+                    <div className={styles.teamHead}>
+                      <button
+                        type="button"
+                        className={styles.teamColor}
+                        aria-label={t('teams.color', { number })}
+                        aria-expanded={open}
+                        onClick={() => setPicking(open ? null : index)}
+                      />
+                      <input
+                        className={styles.teamName}
+                        value={team.name}
+                        maxLength={MAX_NAME_LENGTH}
+                        autoComplete="off"
+                        placeholder={t('teams.placeholder', { number })}
+                        aria-label={t('teams.label', { number })}
+                        onChange={(event) =>
+                          setRoster(renameTeam(roster, index, event.target.value))
+                        }
+                      />
+                      <span className={styles.size}>{team.members.length}</span>
+                    </div>
+                    {open && (
+                      <ColorPalette
+                        label={t('teams.color', { number })}
+                        value={team.color}
+                        onChange={(color) => {
+                          setRoster(recolorTeam(roster, index, color))
+                          setPicking(null)
+                        }}
+                      />
+                    )}
+                    <ul className={styles.members}>
+                      {team.members.flatMap((id) => {
+                        const player = byId.get(id)
+                        return player ? [chip(player)] : []
+                      })}
+                    </ul>
+                    {team.members.length === 0 && (
+                      <p className={styles.empty}>{t('teams.empty')}</p>
+                    )}
+                    {moveHere(index, label)}
+                  </section>
+                )
+              })}
+              {bench.length > 0 && (
                 <section
-                  key={index}
-                  className={styles.team}
-                  style={{ '--team': colorToken(team.color) } as CSSProperties}
-                  data-target={index}
-                  data-over={drag?.over === index ? '' : undefined}
-                  aria-label={label}
+                  className={`${styles.team} ${styles.bench}`}
+                  data-target="bench"
+                  data-over={drag?.over === 'bench' ? '' : undefined}
+                  aria-label={t('teams.bench')}
                 >
                   <div className={styles.teamHead}>
-                    <button
-                      type="button"
-                      className={styles.teamColor}
-                      aria-label={t('teams.color', { number })}
-                      aria-expanded={open}
-                      onClick={() => setPicking(open ? null : index)}
-                    />
-                    <input
-                      className={styles.teamName}
-                      value={team.name}
-                      maxLength={MAX_NAME_LENGTH}
-                      autoComplete="off"
-                      placeholder={t('teams.placeholder', { number })}
-                      aria-label={t('teams.label', { number })}
-                      onChange={(event) => setRoster(renameTeam(roster, index, event.target.value))}
-                    />
-                    <span className={styles.size}>{team.members.length}</span>
+                    <span className={styles.benchTitle}>{t('teams.bench')}</span>
+                    <span className={styles.size}>{bench.length}</span>
                   </div>
-                  {open && (
-                    <ColorPalette
-                      label={t('teams.color', { number })}
-                      value={team.color}
-                      onChange={(color) => {
-                        setRoster(recolorTeam(roster, index, color))
-                        setPicking(null)
-                      }}
-                    />
-                  )}
-                  <ul className={styles.members}>
-                    {team.members.flatMap((id) => {
-                      const player = byId.get(id)
-                      return player ? [chip(player)] : []
-                    })}
-                  </ul>
-                  {team.members.length === 0 && <p className={styles.empty}>{t('teams.empty')}</p>}
-                  {moveHere(index, label)}
+                  <ul className={styles.members}>{bench.map(chip)}</ul>
+                  {moveHere('bench', t('teams.bench'))}
                 </section>
-              )
-            })}
-            {bench.length > 0 && (
-              <section
-                className={`${styles.team} ${styles.bench}`}
-                data-target="bench"
-                data-over={drag?.over === 'bench' ? '' : undefined}
-                aria-label={t('teams.bench')}
-              >
-                <div className={styles.teamHead}>
-                  <span className={styles.benchTitle}>{t('teams.bench')}</span>
-                  <span className={styles.size}>{bench.length}</span>
-                </div>
-                <ul className={styles.members}>{bench.map(chip)}</ul>
-                {moveHere('bench', t('teams.bench'))}
-              </section>
+              )}
+            </div>
+            {!inGame && (
+              <Button variant="ghost" onClick={() => setRoster(clearTeams(roster))}>
+                {t('teams.clear')}
+              </Button>
             )}
           </div>
-          {fixedCount === undefined && (
-            <Button variant="ghost" onClick={() => setRoster(clearTeams(roster))}>
-              {t('teams.clear')}
-            </Button>
-          )}
-        </>
-      )}
+        )}
+      </div>
 
       {dragging && (
         <span

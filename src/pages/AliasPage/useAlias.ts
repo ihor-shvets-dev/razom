@@ -23,7 +23,7 @@ import { loadAlias, saveAlias, type Saved, type SetupStep } from '../../games/al
 import { TEAM_NAMES } from '../../games/alias/teamNames'
 import { DEFAULT_LANGUAGE, isSupportedLanguage } from '../../i18n/language'
 import { ALIAS, type TeamGame } from '../../games/alias/teamGame'
-import { teamLineups, type Roster } from '../../players/roster'
+import { useRoster } from '../../components/PlayerList/usePlayers'
 
 /**
  * Connects the pure Alias rules to React state, the UI language and local
@@ -45,6 +45,10 @@ export function useAlias(config: TeamGame = ALIAS) {
   )
   const [round, setRound] = useState<Round | null>(null)
   const { game } = saved
+  const roster = useRoster(MIN_TEAMS)
+  /** The teams from the players screen play whenever there are any; else the ones named here. */
+  const usesRoster = roster.teams.length >= MIN_TEAMS
+  const teams = usesRoster ? roster.teams : saved.teams
   // Stable, so the round clock can depend on it without restarting every render.
   const onTimeUp = useCallback(() => setRound((current) => current && timeUp(current)), [])
 
@@ -55,12 +59,14 @@ export function useAlias(config: TeamGame = ALIAS) {
 
   const defaultName = (number: number) => t('alias.teams.placeholder', { number })
   const update = (patch: Partial<Saved>) => setSaved((current) => ({ ...current, ...patch }))
-  const setTeams = (teams: Saved['teams']) => update({ teams })
+  const setTeams = (next: Saved['teams']) => update({ teams: next })
 
   return {
     ...saved,
     config,
     round,
+    roster,
+    usesRoster,
     goTo: (step: SetupStep) => update({ step }),
     updateSettings: (patch: Partial<Settings>) =>
       update({ settings: { ...saved.settings, ...patch } }),
@@ -87,20 +93,12 @@ export function useAlias(config: TeamGame = ALIAS) {
       const name = pickTeamName(saved.teams, teamNames, defaultName)
       setTeams([...saved.teams, { name, color: freeColor(saved.teams) }])
     },
-    /** Plays with the teams from the players screen, names and players included. */
-    takeSavedTeams: (roster: Roster) =>
-      setTeams(
-        teamLineups(roster, defaultName, (number) => t('players.placeholder', { number })).slice(
-          0,
-          MAX_TEAMS,
-        ),
-      ),
     removeTeam: (index: number) => {
       if (saved.teams.length <= MIN_TEAMS) return
       setTeams(saved.teams.filter((_, i) => i !== index))
     },
 
-    start: () => update({ game: startGame(saved.teams, saved.settings, defaultName, saved.used) }),
+    start: () => update({ game: startGame(teams, saved.settings, defaultName, saved.used) }),
     startRound: () => {
       if (!game) return
       const [nextGame, nextRound] = startRound(game, words)
@@ -125,12 +123,9 @@ export function useAlias(config: TeamGame = ALIAS) {
     },
     endGame: () => game && update({ game: endGame(game) }),
     playAgain: () => game && update({ game: playAgain(game) }),
-    /** Leaves the finished game for setup, keeping its teams and the words already played. */
+    /** Leaves the finished game for setup, keeping the words already played. */
     backToSetup: () =>
       update({
-        teams: game
-          ? game.teams.map(({ name, color, members }) => ({ name, color, members }))
-          : saved.teams,
         used: game?.used ?? saved.used,
         step: config.changeSettingsStep,
         game: null,

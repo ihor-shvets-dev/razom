@@ -54,8 +54,6 @@ export interface Team {
   /** Index of the team's colour, kept for the whole game. */
   color: number
   score: number
-  /** The players, in the order they take turns explaining. Empty when the team has no names. */
-  members?: readonly string[]
 }
 
 export interface Game {
@@ -114,7 +112,7 @@ export function freeColor(teams: readonly Pick<Team, 'color'>[]): number {
 }
 
 export function startGame(
-  teams: readonly Pick<Team, 'name' | 'color' | 'members'>[],
+  teams: readonly Pick<Team, 'name' | 'color'>[],
   settings: Settings,
   defaultName: (number: number) => string,
   used: readonly string[] = [],
@@ -124,7 +122,6 @@ export function startGame(
       name: team.name.trim() || defaultName(index + 1),
       color: team.color,
       score: 0,
-      members: team.members ?? [],
     })),
     settings,
     turn: 0,

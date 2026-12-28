@@ -106,6 +106,7 @@ export const uk: Translation = {
     shared: 'Список зберігається для всіх ігор.',
     placeholder: 'Гравець {{number}}',
     label: 'Ім’я гравця {{number}}',
+    move: 'Перемістити гравця {{number}} вище чи нижче',
     remove: 'Видалити гравця {{number}}',
     add: 'Додати гравця',
     color: 'Колір гравця {{number}}',
@@ -121,7 +122,7 @@ export const uk: Translation = {
     done: 'Готово',
     tabs: { players: 'Гравці', teams: 'Команди' },
     playersLead:
-      'Усі, хто за столом, один раз на весь вечір. Торкніться кружечка, щоб обрати колір.',
+      'Усі, хто за столом, один раз на весь вечір. Торкніться кружечка, щоб обрати колір, або потягніть за крапки, щоб змінити порядок.',
     count: 'Скільки гравців',
     otherCount: 'Інше',
     startOver: 'Створити новий список',
@@ -142,6 +143,7 @@ export const uk: Translation = {
     bench: 'Без команди',
     empty: 'Тут поки нікого',
     clear: 'Стерти команди',
+    editPlayers: 'Змінити список гравців',
     needPlayers: 'Спершу додайте щонайменше {{count}} гравців на вкладці «Гравці».',
   },
   results: {
@@ -224,7 +226,6 @@ export const uk: Translation = {
     teams: {
       title: 'Команди',
       lead: 'У цій грі завжди дві команди, тож ми розділили ваших гравців на дві.',
-      editPlayers: 'Змінити список гравців',
     },
     categories: {
       title: 'Категорії',
@@ -389,7 +390,6 @@ export const uk: Translation = {
       title: 'Команди',
       label: 'Назва команди {{number}}',
       placeholder: 'Команда {{number}}',
-      fromPlayers: 'Взяти наші команди ({{count}})',
       splitPlayers: 'Розбити гравців на команди',
       random: 'Випадкова назва для команди {{number}}',
       remove: 'Видалити команду {{number}}',

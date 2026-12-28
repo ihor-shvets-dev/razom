@@ -4,6 +4,7 @@ import { Link } from 'react-router'
 import { Button } from '../../components/Button/Button'
 import { useRoster } from '../../components/PlayerList/usePlayers'
 import { hasTeams } from '../../players/roster'
+import { DifficultySetting } from '../../components/DifficultySetting/DifficultySetting'
 import { GameArt } from '../../components/GameArt/GameArt'
 import { GameIntro } from '../../components/GameIntro/GameIntro'
 import { Icon } from '../../components/Icon/Icon'
@@ -15,7 +16,6 @@ import { TargetSetting } from '../../components/TargetSetting/TargetSetting'
 import { Toggle } from '../../components/Toggle/Toggle'
 import { useSplitSettings, type SplitSettings } from '../../hooks/useSplitSettings'
 import {
-  DIFFICULTIES,
   DURATIONS,
   MAX_NAME_LENGTH,
   MAX_TEAMS,
@@ -176,18 +176,11 @@ function SettingsStep({ alias, show }: { alias: Alias; show: SplitSettings }) {
     <>
       {show.showFirst && (
         <>
-          <SettingsSection title={t('alias.settings.difficulty')}>
-            <OptionGroup
-              label={t('alias.settings.difficulty')}
-              value={settings.difficulty}
-              options={DIFFICULTIES.map((difficulty) => ({
-                value: difficulty,
-                label: t(`${alias.config.text.difficulties}.${difficulty}.name`),
-                note: t(`${alias.config.text.difficulties}.${difficulty}.example`),
-              }))}
-              onChange={(difficulty) => alias.updateSettings({ difficulty })}
-            />
-          </SettingsSection>
+          <DifficultySetting
+            value={settings.difficulty}
+            texts={alias.config.text.difficulties}
+            onChange={(difficulty) => alias.updateSettings({ difficulty })}
+          />
 
           <SettingsSection title={t('alias.settings.duration')}>
             <OptionGroup

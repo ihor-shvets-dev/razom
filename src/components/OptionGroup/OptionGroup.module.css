@@ -36,6 +36,10 @@
   min-width: 0;
 }
 
+.wide {
+  grid-column: 1 / -1;
+}
+
 /* A short label such as "120 s" stays on one line. */
 .group:not(.cards) .option {
   padding-inline: var(--space-1);
@@ -62,6 +66,14 @@
   flex: 1 1 8rem;
   padding: var(--space-3);
   text-align: left;
+}
+
+/* Several cards in a row on a phone: tighter, so a long example word still fits. */
+@media (max-width: 63.99rem) {
+  .cards.grid .option {
+    justify-content: flex-start;
+    padding: var(--space-2);
+  }
 }
 
 .cards .option[aria-pressed='true'] {

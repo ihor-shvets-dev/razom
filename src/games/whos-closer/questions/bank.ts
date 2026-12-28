@@ -19,11 +19,11 @@ export type Category = (typeof CATEGORIES)[number]
 
 export const CATEGORY_EMOJI: Readonly<Record<Category, string>> = {
   nature: '🦁',
-  body: '🫀',
+  body: '💪',
   space: '🚀',
   history: '🏛️',
   geography: '🌍',
-  ukraine: '🇺🇦',
+  ukraine: '🌻',
   food: '🍕',
   weird: '🤪',
   sport: '⚽',

@@ -90,6 +90,7 @@ export const en = {
     playAgain: 'Play again',
     changeSettings: 'Change settings',
     rules: 'Rules',
+    difficulty: 'Word difficulty',
     shuffle: {
       label: 'Shuffle every round',
       on: 'A new order of players each round',
@@ -161,7 +162,6 @@ export const en = {
         description: 'Teams take turns against the clock. Every word your team guesses is a point.',
       },
     },
-    difficulty: 'Word difficulty',
     difficulties: {
       easy: { name: 'Easy', example: 'cat, frog, fish' },
       medium: { name: 'Medium', example: 'chef, firefighter' },
@@ -394,7 +394,6 @@ export const en = {
       full: 'That’s the maximum: 6 teams.',
     },
     settings: {
-      difficulty: 'Word difficulty',
       difficulties: {
         easy: { name: 'Easy', example: 'cat, ball, cake' },
         medium: { name: 'Medium', example: 'lighthouse, vacuum cleaner, karaoke' },

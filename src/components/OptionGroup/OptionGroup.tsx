@@ -6,6 +6,8 @@ export interface Option<T> {
   label: ReactNode
   /** A second line under the label, e.g. an example or the player count. */
   note?: ReactNode
+  /** In a grid (`columns`): takes a whole row to itself. */
+  wide?: boolean
 }
 
 interface OptionGroupProps<T> {
@@ -30,7 +32,7 @@ export function OptionGroup<T extends string | number>({
   columns,
 }: OptionGroupProps<T>) {
   const withNotes = options.some((option) => option.note)
-  const layout = withNotes ? styles.cards : columns ? styles.grid : ''
+  const layout = `${withNotes ? styles.cards : ''} ${columns ? styles.grid : ''}`
   return (
     <fieldset
       className={`${styles.group} ${layout}`}
@@ -41,7 +43,7 @@ export function OptionGroup<T extends string | number>({
         <button
           key={option.value}
           type="button"
-          className={styles.option}
+          className={option.wide ? `${styles.option} ${styles.wide}` : styles.option}
           aria-pressed={option.value === value}
           onClick={() => onChange(option.value)}
         >

@@ -18,6 +18,7 @@ import {
 import { loadGuessTheWord, saveGuessTheWord, type Saved } from '../../games/guess-the-word/storage'
 import { WORDS } from '../../games/guess-the-word/words'
 import { sounds } from '../../feedback/sounds'
+import { useSavedGame } from '../../hooks/useSavedGame'
 import { DEFAULT_LANGUAGE, isSupportedLanguage } from '../../i18n/language'
 import { checkPlayers, MAX_PLAYERS, resolveNames, type PlayersError } from '../../players/players'
 import { addPoint, newScoreboard } from '../../players/scoring'
@@ -40,8 +41,9 @@ export function useGuessTheWord() {
   const roster = usePlayers(MIN_PLAYERS)
 
   useEffect(() => saveGuessTheWord(saved), [saved])
+  const { waiting, enterGame } = useSavedGame(saved.players !== null)
   const phase: 'setup' | 'play' | 'over' =
-    saved.players === null ? 'setup' : saved.over ? 'over' : 'play'
+    saved.players === null || waiting ? 'setup' : saved.over ? 'over' : 'play'
 
   /** Deals a new word from the chosen themes. */
   const play = () => {
@@ -66,6 +68,9 @@ export function useGuessTheWord() {
     themesError: checkThemes(saved.themes, own),
     target: saved.target,
     phase,
+    /** An unfinished game waits on the first screen for `enterGame`. */
+    waiting,
+    enterGame,
     setTarget: (target: number) =>
       setSaved((current) => ({ ...current, target: clampTarget(target) })),
     setThemes: (themes: Theme[]) => setSaved((current) => ({ ...current, themes })),
@@ -80,6 +85,7 @@ export function useGuessTheWord() {
     /** Starts scoring with the current players and deals the first word. */
     start: () => {
       setSaved((current) => ({ ...current, players: newScoreboard(names()) }))
+      enterGame()
       play()
     },
     nextWord: play,

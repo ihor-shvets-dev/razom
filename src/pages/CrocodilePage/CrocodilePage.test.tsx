@@ -180,6 +180,7 @@ describe('CrocodilePage', () => {
     first.unmount()
 
     const { user } = renderRoute('/games/crocodile')
+    await user.click(screen.getByRole('button', { name: 'Продовжити' }))
 
     expect(scores()).toEqual(['Оля0', 'Петро1', 'Іра0'])
     await user.click(closedCard())

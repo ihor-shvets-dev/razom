@@ -9,6 +9,7 @@ import {
   saveSettings,
 } from '../../games/would-you-rather/storage'
 import { isOver, startGame, type Game } from '../../games/would-you-rather/wouldYouRather'
+import { useSavedGame } from '../../hooks/useSavedGame'
 import { DEFAULT_LANGUAGE, isSupportedLanguage } from '../../i18n/language'
 import { resolveNames } from '../../players/players'
 import { DoneScreen } from './DoneScreen'
@@ -26,6 +27,7 @@ export function WouldYouRatherPage() {
   const roster = usePlayers(MIN_PLAYERS)
   const [settings, setSettings] = useState(loadSettings)
   const [game, setGame] = useState<Game | null>(loadGame)
+  const { waiting, enterGame } = useSavedGame(game !== null)
   const [step, setStep] = useState<MenuStep>('intro')
 
   useEffect(() => saveSettings(settings), [settings])
@@ -33,15 +35,17 @@ export function WouldYouRatherPage() {
 
   const names = resolveNames(roster.names, (number) => t('players.placeholder', { number }))
 
-  const start = () =>
+  const start = () => {
     setGame(startGame(bank, settings.categories, names, settings.rounds, settings.shuffleOrder))
+    enterGame()
+  }
   /** After a game, a new one starts from its first step. */
   const toMenu = () => {
     setStep('players')
     setGame(null)
   }
 
-  if (game === null) {
+  if (game === null || waiting) {
     return (
       <MenuScreen
         step={step}
@@ -50,6 +54,7 @@ export function WouldYouRatherPage() {
         names={names}
         settings={settings}
         onChange={setSettings}
+        onContinue={waiting ? enterGame : undefined}
         onStart={start}
       />
     )

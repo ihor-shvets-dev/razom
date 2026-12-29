@@ -39,8 +39,7 @@ export function useWhoAmI() {
   const [settings, setSettings] = useState(saved.settings)
   const [match, setMatch] = useState<Match | null>(saved.match)
   const [used, setUsed] = useState(saved.used)
-  // A game in progress goes on from the next guesser's card.
-  const [screen, setScreen] = useState<Screen>({ name: saved.match ? 'turn' : 'home' })
+  const [screen, setScreen] = useState<Screen>({ name: 'home' })
   const roster = usePlayers(MIN_PLAYERS)
   const names = resolveNames(roster.names, (number) => t('players.placeholder', { number }))
 
@@ -54,6 +53,8 @@ export function useWhoAmI() {
     screen,
     update: (next: Settings) => setSettings(next),
     home: () => setScreen({ name: 'home' }),
+    /** An unfinished game goes on from the next guesser's card. */
+    resume: () => setScreen({ name: 'turn' }),
     openSetup: (step: SetupStep) => setScreen({ name: 'setup', step }),
     /** Checks one setup step before moving on. */
     checkStep: (step: SetupStep): SetupError | PlayersError | null =>

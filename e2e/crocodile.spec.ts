@@ -31,8 +31,9 @@ test('crocodile: act out words, score the guessers and crown the winner', async 
     .click()
   await expect(page.getByText('Показує: Петро')).toBeVisible()
 
-  // The game survives a reload, then ends on the results.
+  // The game survives a reload, waiting on the first screen, then ends on the results.
   await page.reload()
+  await page.getByRole('button', { name: 'Продовжити' }).click()
   await expect(page.getByText('Показує: Петро')).toBeVisible()
   await page.getByRole('button', { name: 'Завершити гру' }).click()
   await expect(page.getByRole('heading', { level: 1, name: 'Петро' })).toBeVisible()

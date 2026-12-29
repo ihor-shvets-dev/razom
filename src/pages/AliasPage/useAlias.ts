@@ -19,11 +19,13 @@ import {
   type Round,
   type Settings,
 } from '../../games/alias/alias'
-import { loadAlias, saveAlias, type Saved, type SetupStep } from '../../games/alias/storage'
+import { loadAlias, saveAlias, type Saved } from '../../games/alias/storage'
 import { TEAM_NAMES } from '../../games/alias/teamNames'
 import { DEFAULT_LANGUAGE, isSupportedLanguage } from '../../i18n/language'
-import { ALIAS, type TeamGame } from '../../games/alias/teamGame'
+import { ALIAS, SETUP_STEPS, type TeamGame } from '../../games/alias/teamGame'
 import { useRoster } from '../../components/PlayerList/usePlayers'
+import { useSavedGame } from '../../hooks/useSavedGame'
+import { useSetupStep } from '../../hooks/useSetupStep'
 
 /**
  * Connects the pure Alias rules to React state, the UI language and local
@@ -45,6 +47,8 @@ export function useAlias(config: TeamGame = ALIAS) {
   )
   const [round, setRound] = useState<Round | null>(null)
   const { game } = saved
+  const { waiting, enterGame } = useSavedGame(game !== null)
+  const [step, goTo] = useSetupStep(SETUP_STEPS)
   const roster = useRoster(MIN_TEAMS)
   /** The teams from the players screen play whenever there are any; else the ones named here. */
   const usesRoster = roster.teams.length >= MIN_TEAMS
@@ -65,9 +69,13 @@ export function useAlias(config: TeamGame = ALIAS) {
     ...saved,
     config,
     round,
+    /** An unfinished game waits on the first screen for `enterGame`. */
+    waiting,
+    enterGame,
+    step,
+    goTo,
     roster,
     usesRoster,
-    goTo: (step: SetupStep) => update({ step }),
     updateSettings: (patch: Partial<Settings>) =>
       update({ settings: { ...saved.settings, ...patch } }),
 
@@ -98,7 +106,12 @@ export function useAlias(config: TeamGame = ALIAS) {
       setTeams(saved.teams.filter((_, i) => i !== index))
     },
 
-    start: () => update({ game: startGame(teams, saved.settings, defaultName, saved.used) }),
+    start: () => {
+      const used = game?.used ?? saved.used
+      update({ game: startGame(teams, saved.settings, defaultName, used) })
+      goTo('home')
+      enterGame()
+    },
     startRound: () => {
       if (!game) return
       const [nextGame, nextRound] = startRound(game, words)
@@ -124,12 +137,10 @@ export function useAlias(config: TeamGame = ALIAS) {
     endGame: () => game && update({ game: endGame(game) }),
     playAgain: () => game && update({ game: playAgain(game) }),
     /** Leaves the finished game for setup, keeping the words already played. */
-    backToSetup: () =>
-      update({
-        used: game?.used ?? saved.used,
-        step: config.changeSettingsStep,
-        game: null,
-      }),
+    backToSetup: () => {
+      update({ used: game?.used ?? saved.used, game: null })
+      goTo(config.changeSettingsStep)
+    },
   }
 }
 

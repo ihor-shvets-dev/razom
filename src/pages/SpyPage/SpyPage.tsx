@@ -8,6 +8,7 @@ import {
   deal,
   MAX_PLAYERS,
   MIN_PLAYERS,
+  modeOf,
   normalizeSettings,
   startRound,
   type Round,
@@ -19,6 +20,7 @@ import {
   saveSpyRound,
   saveSpySettings,
 } from '../../games/spy/storage'
+import { useSavedGame } from '../../hooks/useSavedGame'
 import { DealScreen } from './DealScreen'
 import { DoneScreen } from './DoneScreen'
 import { SetupScreen, type SetupStep } from './SetupScreen'
@@ -32,6 +34,7 @@ export function SpyPage() {
   const { t } = useTranslation()
   const [saved, setSettings] = useState(loadSpySettings)
   const [round, setRound] = useState<Round | null>(loadSpyRound)
+  const { waiting, enterGame } = useSavedGame(round !== null)
   const [error, setError] = useState<PlayersError | null>(null)
   const [step, setStep] = useState<SetupStep>('intro')
   const roster = usePlayers(MIN_PLAYERS)
@@ -47,8 +50,9 @@ export function SpyPage() {
     setError(playersError)
     if (playersError) return setStep('players')
     const dealt = deal(settings)
-    if (dealt)
-      setRound(startRound(dealt, settings.shuffleOrder ? shuffle(names, secureRandom) : names))
+    if (!dealt) return
+    setRound(startRound(dealt, settings.shuffleOrder ? shuffle(names, secureRandom) : names))
+    enterGame()
   }
   const goToStep = (next: SetupStep) => {
     const playersError = next === 'settings' ? checkPlayers(names, MAX_PLAYERS) : null
@@ -62,7 +66,23 @@ export function SpyPage() {
   }
   const update = (next: SpySettings) => setSettings(normalizeSettings(next))
 
-  if (round && allDealt(round)) {
+  if (!round || waiting) {
+    // Both modes share the saved round, so it is offered only under its own mode.
+    const canContinue = round !== null && modeOf(round) === settings.mode
+    return (
+      <SetupScreen
+        step={step}
+        onStep={goToStep}
+        settings={settings}
+        error={error}
+        onChange={update}
+        onEditPlayers={() => setError(null)}
+        onContinue={canContinue ? enterGame : undefined}
+        onStart={startDeal}
+      />
+    )
+  }
+  if (allDealt(round)) {
     return (
       <DoneScreen
         round={round}
@@ -72,24 +92,11 @@ export function SpyPage() {
       />
     )
   }
-  if (round) {
-    return (
-      <DealScreen
-        round={round}
-        onSeen={() => setRound({ ...round, seen: round.seen + 1 })}
-        onExit={() => toSetup()}
-      />
-    )
-  }
   return (
-    <SetupScreen
-      step={step}
-      onStep={goToStep}
-      settings={settings}
-      error={error}
-      onChange={update}
-      onEditPlayers={() => setError(null)}
-      onStart={startDeal}
+    <DealScreen
+      round={round}
+      onSeen={() => setRound({ ...round, seen: round.seen + 1 })}
+      onExit={() => toSetup()}
     />
   )
 }

@@ -22,7 +22,7 @@ describe('alias storage', () => {
     const storage = memoryStorage()
     const game = startGame(teams, { ...defaultSettings, target: 30 }, String)
     game.teams[1] = { name: 'Foxes', color: 1, score: -2 }
-    const saved: Saved = { teams, settings: game.settings, step: 'settings', game, used: ['cat'] }
+    const saved: Saved = { teams, settings: game.settings, game, used: ['cat'] }
     saveAlias(saved, storage)
 
     expect(loadAlias([], storage)).toEqual(saved)
@@ -37,7 +37,6 @@ describe('alias storage', () => {
     const raw = JSON.stringify({
       teams: [{ name: 'Solo', color: 0 }],
       settings: { duration: 61, target: 30, difficulty: 'insane', sound: false },
-      step: 'play',
       game: { teams, turn: 5 },
       used: 'cat',
     })
@@ -50,8 +49,8 @@ describe('alias storage', () => {
   it('makes way for a new game once one is over', () => {
     const storage = memoryStorage()
     const game = { ...endGame(startGame(teams, defaultSettings, String)), used: ['cat'] }
-    saveAlias({ teams, settings: game.settings, step: 'settings', game, used: [] }, storage)
+    saveAlias({ teams, settings: game.settings, game, used: [] }, storage)
 
-    expect(loadAlias([], storage)).toMatchObject({ game: null, step: 'home', used: ['cat'] })
+    expect(loadAlias([], storage)).toMatchObject({ game: null, used: ['cat'] })
   })
 })

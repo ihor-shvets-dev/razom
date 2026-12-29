@@ -142,11 +142,12 @@ describe('GuessTheWordPage', () => {
     expect(screen.getByRole('heading', { level: 1, name: 'Петро' })).toBeInTheDocument()
   })
 
-  it('goes straight back to a game in progress with a new word', async () => {
+  it('continues a game in progress with a new word', async () => {
     const first = await playOwnWord('кіт')
     first.unmount()
 
-    renderRoute('/games/guess-the-word')
+    const { user } = renderRoute('/games/guess-the-word')
+    await user.click(screen.getByRole('button', { name: 'Продовжити' }))
     expect(screen.getByText(/Категорія:/)).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Нова гра' })).not.toBeInTheDocument()
   })

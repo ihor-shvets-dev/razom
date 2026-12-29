@@ -1,11 +1,6 @@
 import { useEffect, useState, type CSSProperties } from 'react'
 import { useTranslation } from 'react-i18next'
-import {
-  loadWhosCloser,
-  saveWhosCloser,
-  type Saved,
-  type SetupStep,
-} from '../../games/whos-closer/storage'
+import { loadWhosCloser, saveWhosCloser, type Saved } from '../../games/whos-closer/storage'
 import {
   checkSetup,
   MAX_PLAYERS,
@@ -25,16 +20,23 @@ import {
 } from '../../games/whos-closer/whosCloser'
 import { sounds } from '../../feedback/sounds'
 import { useRoster } from '../../components/PlayerList/usePlayers'
+import { useSavedGame } from '../../hooks/useSavedGame'
+import { useSetupStep } from '../../hooks/useSetupStep'
 import { checkPlayers, resolveNames } from '../../players/players'
 import { colorToken, teamLineups } from '../../players/roster'
+
+export const SETUP_STEPS = ['home', 'players', 'settings'] as const
+export type SetupStep = (typeof SETUP_STEPS)[number]
 
 /** Connects the pure Who's Closer rules to React state and local storage. */
 export function useWhosCloser() {
   const { t } = useTranslation()
   const [saved, setSaved] = useState<Saved>(loadWhosCloser)
   const { settings, game } = saved
+  const { waiting, enterGame } = useSavedGame(game !== null)
+  const [step, goTo] = useSetupStep(SETUP_STEPS)
   const roster = useRoster(MIN_PLAYERS)
-  const isTeams = (game?.mode ?? settings.mode) === 'moreLess'
+  const isTeams = settings.mode === 'moreLess'
 
   useEffect(() => saveWhosCloser(saved), [saved])
 
@@ -68,19 +70,24 @@ export function useWhosCloser() {
 
   return {
     settings,
-    step: saved.step,
+    step,
+    goTo,
     game,
+    /** An unfinished game waits on the first screen for `enterGame`. */
+    waiting,
+    enterGame,
     roster,
     seatColors,
     updateSettings: (patch: Partial<Settings>) =>
       setSaved((current) => ({ ...current, settings: { ...current.settings, ...patch } })),
-    goTo: (step: SetupStep) => setSaved((current) => ({ ...current, step })),
     checkNames: (): SetupError | null => checkPlayers(names(), MAX_PLAYERS),
     start: (): SetupError | null => {
       const resolved = names()
       const error = checkSetup(settings, resolved)
       if (error) return error
       setSaved((current) => ({ ...current, game: startGame(current.settings, resolved) }))
+      goTo('home')
+      enterGame()
       return null
     },
     swapQuestion: () => updateGame((current) => swapQuestion(current)),
@@ -92,7 +99,7 @@ export function useWhosCloser() {
     endGame: () => updateGame(endGame),
     playAgain: () => updateGame((current) => playAgain(current)),
     /** Leaves the game for the setup screens. */
-    backToSetup: () => setSaved((current) => ({ ...current, step: 'home', game: null })),
+    backToSetup: () => setSaved((current) => ({ ...current, game: null })),
   }
 }
 

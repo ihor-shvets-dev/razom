@@ -29,12 +29,14 @@ npm run build        # production build with service worker
 - `src/pages/<Name>Page/` holds one screen each: `Name.tsx`, `Name.module.css`, `Name.test.tsx`.
 - `src/components/<Name>/` holds reusable UI, same file layout as pages.
 - Setup and menu screens are built from shared blocks, never per-game copies: `ScreenLayout`,
-  `StepHeader`, `GameIntro`, `SettingsColumns`, `SettingsSection`, `Stepper`, `OptionGroup`, `Toggle`,
+  `StepHeader`, `GameIntro`, `StartButtons`, `SettingsColumns`, `SettingsSection`, `Stepper`, `OptionGroup`, `Toggle`,
   `DifficultySetting`, `CategoryPicker`, `OwnWordsField`, `TextField`, `FormError`, `Button`, `ActionBar` and `PlayerList`.
   A word on a game's card is always a `CardWord`, which sizes it so it never breaks.
   There is no rules block: a game explains itself in one or two plain sentences in its
   tagline, and per mode in the mode's description. Shared strings live
   under `ui.*` in the locales. A game recolours a `Button` by setting `--button-bg`/`--button-fg`.
+- A game always opens on its first screen. An unfinished game waits there behind "Continue"
+  (`useSavedGame`), above "New game"; it is replaced only when a new one starts.
 - `src/games/registry.ts` is the game catalogue. Game ids are kebab-case and double as
   URL slugs (`/games/whos-closer`) and translation keys (`games.whos-closer.name`).
 - Files under `src/games/`, `src/layout/` and `src/i18n/locales/` stay free of React, the DOM

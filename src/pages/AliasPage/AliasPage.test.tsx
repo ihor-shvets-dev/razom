@@ -156,7 +156,8 @@ describe('AliasPage', () => {
     await first.user.click(screen.getByRole('button', { name: 'Почати гру' }))
     first.unmount()
 
-    renderRoute('/games/alias')
+    const { user } = renderRoute('/games/alias')
+    await user.click(screen.getByRole('button', { name: 'Продовжити' }))
     expect(screen.getByRole('button', { name: 'Почати раунд' })).toBeInTheDocument()
   })
 })

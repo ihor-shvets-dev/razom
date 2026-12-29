@@ -110,6 +110,11 @@ export function deal(settings: SpySettings, random: RandomSource = secureRandom)
   }
 }
 
+/** The mode a round was dealt in: only the hidden one has a wrong location. */
+export function modeOf({ deal: dealt }: Round): SpyMode {
+  return dealt.decoy === undefined ? 'classic' : 'hidden'
+}
+
 /** A round from the first card to the reveal. */
 export interface Round {
   deal: Deal

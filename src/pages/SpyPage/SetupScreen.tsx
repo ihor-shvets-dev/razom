@@ -9,6 +9,7 @@ import { PlayerList } from '../../components/PlayerList/PlayerList'
 import { ScreenLayout } from '../../components/ScreenLayout/ScreenLayout'
 import { SettingsColumns } from '../../components/SettingsColumns/SettingsColumns'
 import { SettingsSection } from '../../components/SettingsSection/SettingsSection'
+import { StartButtons } from '../../components/StartButtons/StartButtons'
 import { StepHeader } from '../../components/StepHeader/StepHeader'
 import { Stepper } from '../../components/Stepper/Stepper'
 import { Toggle } from '../../components/Toggle/Toggle'
@@ -37,19 +38,23 @@ interface SetupScreenProps {
   onEditPlayers: () => void
   /** Moves between steps; leaving the players step checks the names first. */
   onStep: (step: SetupStep) => void
+  /** Goes back to the unfinished round, if there is one. */
+  onContinue?: () => void
   onStart: () => void
 }
 
 /** The opening screen with the mode, then players, then spies and locations (two steps on a phone). */
 export function SetupScreen(props: SetupScreenProps) {
-  const { step, settings, error, onChange, onEditPlayers, onStep, onStart } = props
+  const { step, settings, error, onChange, onEditPlayers, onStep, onContinue, onStart } = props
   const { t } = useTranslation()
   const split = useSplitSettings()
   const total = split.separate ? 3 : 2
 
   if (step === 'intro') {
     return (
-      <ScreenLayout footer={<Button onClick={() => onStep('players')}>{t('ui.newGame')}</Button>}>
+      <ScreenLayout
+        footer={<StartButtons onContinue={onContinue} onNewGame={() => onStep('players')} />}
+      >
         <GameIntro
           art={<GameArt game="spy" />}
           title={t('games.spy.name')}

@@ -8,7 +8,7 @@ export function WhosFirstPage() {
   const whosFirst = useWhosFirst()
   const { game } = whosFirst
 
-  if (!game) return <SetupScreen whosFirst={whosFirst} />
+  if (!game || whosFirst.waiting) return <SetupScreen whosFirst={whosFirst} />
   if (game.over) return <EndScreen game={game} whosFirst={whosFirst} />
   return <GameScreen game={game} whosFirst={whosFirst} />
 }

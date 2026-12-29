@@ -9,6 +9,7 @@ import { PlayerList } from '../../components/PlayerList/PlayerList'
 import { ScreenLayout } from '../../components/ScreenLayout/ScreenLayout'
 import { SettingsColumns } from '../../components/SettingsColumns/SettingsColumns'
 import { SettingsSection } from '../../components/SettingsSection/SettingsSection'
+import { StartButtons } from '../../components/StartButtons/StartButtons'
 import { StepHeader } from '../../components/StepHeader/StepHeader'
 import { Stepper } from '../../components/Stepper/Stepper'
 import { Toggle } from '../../components/Toggle/Toggle'
@@ -36,6 +37,8 @@ interface MenuScreenProps {
   names: readonly string[]
   settings: Settings
   onChange: (settings: Settings) => void
+  /** Goes back to the unfinished game, if there is one. */
+  onContinue?: () => void
   onStart: () => void
 }
 
@@ -47,6 +50,7 @@ export function MenuScreen({
   names,
   settings,
   onChange,
+  onContinue,
   onStart,
 }: MenuScreenProps) {
   const { t } = useTranslation()
@@ -57,7 +61,9 @@ export function MenuScreen({
 
   if (step === 'intro') {
     return (
-      <ScreenLayout footer={<Button onClick={() => onStep('players')}>{t('ui.newGame')}</Button>}>
+      <ScreenLayout
+        footer={<StartButtons onContinue={onContinue} onNewGame={() => onStep('players')} />}
+      >
         <GameIntro
           art={<GameArt game="would-you-rather" />}
           title={

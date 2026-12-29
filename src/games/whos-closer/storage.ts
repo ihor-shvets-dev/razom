@@ -11,16 +11,13 @@ import {
 
 const STORAGE_KEY = 'razom.whos-closer'
 
-export type SetupStep = 'home' | 'players' | 'settings'
-
 /** Everything needed to pick a game up again after a reload or an accidental swipe. */
 export interface Saved {
   settings: Settings
-  step: SetupStep
   game: Game | null
 }
 
-export const freshSave: Saved = { settings: defaultSettings, step: 'home', game: null }
+export const freshSave: Saved = { settings: defaultSettings, game: null }
 
 export function loadWhosCloser(
   storage: Pick<Storage, 'getItem'> | undefined = globalThis.localStorage,
@@ -30,11 +27,9 @@ export function loadWhosCloser(
     if (!isRecord(raw)) return freshSave
     const game = parseGame(raw.game)
     // Only a game in progress comes back; a finished one makes way for a new game.
-    if (game?.phase === 'end')
-      return { settings: parseSettings(raw.settings), step: 'home', game: null }
+    if (game?.phase === 'end') return { settings: parseSettings(raw.settings), game: null }
     return {
       settings: parseSettings(raw.settings),
-      step: isStep(raw.step) ? raw.step : 'home',
       game,
     }
   } catch {
@@ -53,17 +48,12 @@ export function saveWhosCloser(
   }
 }
 
-const STEPS: readonly SetupStep[] = ['home', 'players', 'settings']
 const PHASES: readonly Phase[] = ['author', 'answer', 'judge', 'reveal', 'end']
 const CHOICES: readonly string[] = [...CATEGORIES, 'own']
 const QUESTION_IDS: ReadonlySet<string> = new Set(QUESTION_BANK.map((entry) => entry.id))
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
-}
-
-function isStep(value: unknown): value is SetupStep {
-  return STEPS.includes(value as SetupStep)
 }
 
 function isStringArray(value: unknown): value is string[] {

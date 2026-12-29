@@ -7,6 +7,7 @@ import { GameIntro } from '../../components/GameIntro/GameIntro'
 import { GameResults } from '../../components/GameResults/GameResults'
 import { PlayerList } from '../../components/PlayerList/PlayerList'
 import { ScreenLayout } from '../../components/ScreenLayout/ScreenLayout'
+import { StartButtons } from '../../components/StartButtons/StartButtons'
 import { StepHeader } from '../../components/StepHeader/StepHeader'
 import { MIN_PLAYERS } from '../../games/guess-the-word/guessTheWord'
 import { MAX_PLAYERS, type PlayersError } from '../../players/players'
@@ -29,7 +30,14 @@ export function SetupScreen({ game, step, onStep }: SetupScreenProps) {
 
   if (step === 'intro') {
     return (
-      <ScreenLayout footer={<Button onClick={() => onStep('players')}>{t('ui.newGame')}</Button>}>
+      <ScreenLayout
+        footer={
+          <StartButtons
+            onContinue={game.waiting ? game.enterGame : undefined}
+            onNewGame={() => onStep('players')}
+          />
+        }
+      >
         <GameIntro
           art={<GameArt game="guess-the-word" />}
           title={<Logo />}

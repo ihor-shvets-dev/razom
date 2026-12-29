@@ -9,6 +9,7 @@ import { Icon } from '../../components/Icon/Icon'
 import { OptionGroup } from '../../components/OptionGroup/OptionGroup'
 import { ScreenLayout } from '../../components/ScreenLayout/ScreenLayout'
 import { SettingsSection } from '../../components/SettingsSection/SettingsSection'
+import { StartButtons } from '../../components/StartButtons/StartButtons'
 import { StepHeader } from '../../components/StepHeader/StepHeader'
 import { TargetSetting } from '../../components/TargetSetting/TargetSetting'
 import { TeamsEditor } from '../../components/TeamsEditor/TeamsEditor'
@@ -22,12 +23,10 @@ import {
   TARGET_PRESETS,
   type Settings,
 } from '../../games/alias/alias'
-import type { SetupStep } from '../../games/alias/storage'
+import { SETUP_STEPS, type SetupStep } from '../../games/alias/teamGame'
 import styles from './AliasPage.module.css'
 import { teamColor } from './teamColor'
 import type { Alias } from './useAlias'
-
-const STEPS: readonly SetupStep[] = ['home', 'teams', 'settings']
 
 interface SetupScreenProps {
   alias: Alias
@@ -39,7 +38,7 @@ interface SetupScreenProps {
 export function SetupScreen({ alias, intro }: SetupScreenProps) {
   const { t } = useTranslation()
   const { step } = alias
-  const index = STEPS.indexOf(step)
+  const index = SETUP_STEPS.indexOf(step)
   const split = useSplitSettings()
   const onSecond = step === 'settings' && split.separate && split.showSecond
   const goTo = (next: SetupStep) => {
@@ -58,7 +57,7 @@ export function SetupScreen({ alias, intro }: SetupScreenProps) {
           <StepHeader
             title={step === 'teams' ? t('alias.teams.title') : t('ui.settings')}
             step={{ current: onSecond ? 3 : index, total: split.separate ? 3 : 2 }}
-            onBack={onSecond ? split.close : () => goTo(STEPS[index - 1] ?? 'home')}
+            onBack={onSecond ? split.close : () => goTo(SETUP_STEPS[index - 1] ?? 'home')}
           />
         )
       }
@@ -67,10 +66,13 @@ export function SetupScreen({ alias, intro }: SetupScreenProps) {
           <Button onClick={alias.start}>{t('alias.settings.start')}</Button>
         ) : step === 'settings' ? (
           <Button onClick={split.open}>{t('ui.next')}</Button>
+        ) : step === 'teams' ? (
+          <Button onClick={() => goTo('settings')}>{t('ui.next')}</Button>
         ) : (
-          <Button onClick={() => goTo(STEPS[index + 1] ?? 'home')}>
-            {step === 'home' ? t('ui.newGame') : t('ui.next')}
-          </Button>
+          <StartButtons
+            onContinue={alias.waiting ? alias.enterGame : undefined}
+            onNewGame={() => goTo('teams')}
+          />
         )
       }
     >

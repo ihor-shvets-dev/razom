@@ -2,12 +2,7 @@ import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ALPHABETS } from '../../games/whos-first/alphabets'
 import { CATEGORY_NAMES } from '../../games/whos-first/categories'
-import {
-  loadWhosFirst,
-  saveWhosFirst,
-  type Saved,
-  type SetupStep,
-} from '../../games/whos-first/storage'
+import { loadWhosFirst, saveWhosFirst, type Saved } from '../../games/whos-first/storage'
 import {
   award,
   checkSetup,
@@ -27,7 +22,12 @@ import {
 import { sounds } from '../../feedback/sounds'
 import { DEFAULT_LANGUAGE, isSupportedLanguage } from '../../i18n/language'
 import { usePlayers } from '../../components/PlayerList/usePlayers'
+import { useSavedGame } from '../../hooks/useSavedGame'
+import { useSetupStep } from '../../hooks/useSetupStep'
 import { checkPlayers, resolveNames } from '../../players/players'
+
+export const SETUP_STEPS = ['home', 'players', 'settings'] as const
+export type SetupStep = (typeof SETUP_STEPS)[number]
 
 /** Connects the pure Who's First rules to React state, the UI language and local storage. */
 export function useWhosFirst() {
@@ -35,6 +35,8 @@ export function useWhosFirst() {
   const language = isSupportedLanguage(i18n.language) ? i18n.language : DEFAULT_LANGUAGE
   const alphabet = ALPHABETS[language]
   const [saved, setSaved] = useState<Saved>(loadWhosFirst)
+  const { waiting, enterGame } = useSavedGame(saved.game !== null)
+  const [step, goTo] = useSetupStep(SETUP_STEPS)
   const players = usePlayers(MIN_PLAYERS)
 
   useEffect(() => saveWhosFirst(saved), [saved])
@@ -45,9 +47,13 @@ export function useWhosFirst() {
 
   return {
     ...saved,
+    /** An unfinished game waits on the first screen for `enterGame`. */
+    waiting,
+    enterGame,
+    step,
+    goTo,
     alphabet,
     categoryNames: CATEGORY_NAMES[language],
-    goTo: (step: SetupStep) => setSaved((current) => ({ ...current, step })),
     updateSettings: (patch: Partial<Settings>) =>
       setSaved((current) => ({ ...current, settings: { ...current.settings, ...patch } })),
     checkNames: (): SetupError | null => checkPlayers(names(), MAX_PLAYERS),
@@ -56,6 +62,8 @@ export function useWhosFirst() {
       const error = checkSetup(saved.settings, resolved)
       if (error) return error
       setSaved((current) => ({ ...current, game: startGame(current.settings, resolved, alphabet) }))
+      goTo('home')
+      enterGame()
       return null
     },
     reveal: () => {
@@ -72,7 +80,10 @@ export function useWhosFirst() {
     endEarly: () => updateGame(endEarly),
     rematch: () => updateGame((game) => rematch(game, alphabet)),
     /** Back to the player list. */
-    newGame: () => setSaved((current) => ({ ...current, step: 'players', game: null })),
+    newGame: () => {
+      setSaved((current) => ({ ...current, game: null }))
+      goTo('players')
+    },
   }
 }
 

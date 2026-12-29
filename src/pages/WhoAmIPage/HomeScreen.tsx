@@ -1,17 +1,22 @@
 import { useTranslation } from 'react-i18next'
-import { Button } from '../../components/Button/Button'
 import { GameArt } from '../../components/GameArt/GameArt'
 import { GameIntro } from '../../components/GameIntro/GameIntro'
 import { ScreenLayout } from '../../components/ScreenLayout/ScreenLayout'
+import { StartButtons } from '../../components/StartButtons/StartButtons'
 import type { WhoAmI } from './useWhoAmI'
 
-/** The intro; "New game" opens the setup steps. */
+/** The intro; "New game" opens the setup steps, "Continue" goes back to an unfinished game. */
 export function HomeScreen({ game }: { game: WhoAmI }) {
   const { t } = useTranslation()
 
   return (
     <ScreenLayout
-      footer={<Button onClick={() => game.openSetup('players')}>{t('ui.newGame')}</Button>}
+      footer={
+        <StartButtons
+          onContinue={game.match ? game.resume : undefined}
+          onNewGame={() => game.openSetup('players')}
+        />
+      }
     >
       <GameIntro
         art={<GameArt game="who-am-i" />}

@@ -76,6 +76,7 @@ export const en = {
     scores: 'Scores',
     back: 'Back',
     next: 'Next',
+    continueGame: 'Continue',
     newGame: 'New game',
     settings: 'Game settings',
     categories: 'Categories',

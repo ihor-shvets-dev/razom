@@ -9,29 +9,27 @@ import { PlayerList } from '../../components/PlayerList/PlayerList'
 import { ScreenLayout } from '../../components/ScreenLayout/ScreenLayout'
 import { SettingsColumns } from '../../components/SettingsColumns/SettingsColumns'
 import { SettingsSection } from '../../components/SettingsSection/SettingsSection'
+import { StartButtons } from '../../components/StartButtons/StartButtons'
 import { StepHeader } from '../../components/StepHeader/StepHeader'
 import { TargetSetting } from '../../components/TargetSetting/TargetSetting'
 import { Toggle } from '../../components/Toggle/Toggle'
 import { useSplitSettings, type SplitSettings } from '../../hooks/useSplitSettings'
 import { GROUP_EMOJI, GROUPS } from '../../games/whos-first/categories/bank'
-import type { SetupStep } from '../../games/whos-first/storage'
 import {
   lettersFor,
   MAX_PLAYERS,
   MIN_PLAYERS,
   type SetupError,
 } from '../../games/whos-first/whosFirst'
-import type { WhosFirst } from './useWhosFirst'
+import { SETUP_STEPS, type SetupStep, type WhosFirst } from './useWhosFirst'
 import styles from './WhosFirstPage.module.css'
-
-const STEPS: readonly SetupStep[] = ['home', 'players', 'settings']
 
 /** Home, then players, then settings. */
 export function SetupScreen({ whosFirst }: { whosFirst: WhosFirst }) {
   const { t } = useTranslation()
   const [error, setError] = useState<SetupError | null>(null)
   const { step } = whosFirst
-  const index = STEPS.indexOf(step)
+  const index = SETUP_STEPS.indexOf(step)
   const split = useSplitSettings()
   const onCategories = step === 'settings' && split.separate && split.showSecond
   const lastStep = step === 'settings' && split.showSecond
@@ -52,7 +50,7 @@ export function SetupScreen({ whosFirst }: { whosFirst: WhosFirst }) {
       const nameError = whosFirst.checkNames()
       if (nameError) return setError(nameError)
     }
-    if (step !== 'settings') return goTo(STEPS[index + 1] ?? 'home')
+    if (step !== 'settings') return goTo(SETUP_STEPS[index + 1] ?? 'home')
     if (!lastStep) return split.open()
     const startError = whosFirst.start()
     setError(startError)
@@ -76,20 +74,23 @@ export function SetupScreen({ whosFirst }: { whosFirst: WhosFirst }) {
               current: onCategories ? 3 : index,
               total: split.separate ? 3 : 2,
             }}
-            onBack={() => (onCategories ? split.close() : goTo(STEPS[index - 1] ?? 'home'))}
+            onBack={() => (onCategories ? split.close() : goTo(SETUP_STEPS[index - 1] ?? 'home'))}
           />
         )
       }
       footer={
         <>
           {error && <FormError>{errorText(error)}</FormError>}
-          <Button onClick={goForward}>
-            {step === 'home'
-              ? t('ui.newGame')
-              : lastStep
-                ? t('whosFirst.settings.start')
-                : t('ui.next')}
-          </Button>
+          {step === 'home' ? (
+            <StartButtons
+              onContinue={whosFirst.waiting ? whosFirst.enterGame : undefined}
+              onNewGame={goForward}
+            />
+          ) : (
+            <Button onClick={goForward}>
+              {lastStep ? t('whosFirst.settings.start') : t('ui.next')}
+            </Button>
+          )}
         </>
       }
     >

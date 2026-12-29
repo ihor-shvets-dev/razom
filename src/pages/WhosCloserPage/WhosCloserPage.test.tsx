@@ -158,7 +158,8 @@ describe('WhosCloserPage', () => {
     await startOwnQuestionGame(first.user)
     first.unmount()
 
-    renderRoute('/games/whos-closer')
+    const { user } = renderRoute('/games/whos-closer')
+    await user.click(screen.getByRole('button', { name: 'Продовжити' }))
     expect(screen.getByText('Раунд 1', { exact: true })).toBeInTheDocument()
   })
 })

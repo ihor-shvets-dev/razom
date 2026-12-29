@@ -4,16 +4,13 @@ import { defaultSettings, MIN_PLAYERS, type Game, type Settings } from './whosFi
 
 const STORAGE_KEY = 'razom.whos-first'
 
-export type SetupStep = 'home' | 'players' | 'settings'
-
 /** Everything needed to pick a game up again after a reload. */
 export interface Saved {
   settings: Settings
-  step: SetupStep
   game: Game | null
 }
 
-export const freshSave: Saved = { settings: defaultSettings, step: 'home', game: null }
+export const freshSave: Saved = { settings: defaultSettings, game: null }
 
 export function loadWhosFirst(
   storage: Pick<Storage, 'getItem'> | undefined = globalThis.localStorage,
@@ -23,10 +20,9 @@ export function loadWhosFirst(
     if (!isRecord(raw)) return freshSave
     const game = parseGame(raw.game)
     // Only a game in progress comes back; a finished one makes way for a new game.
-    if (game?.over) return { settings: parseSettings(raw.settings), step: 'home', game: null }
+    if (game?.over) return { settings: parseSettings(raw.settings), game: null }
     return {
       settings: parseSettings(raw.settings),
-      step: raw.step === 'players' || raw.step === 'settings' ? raw.step : 'home',
       game,
     }
   } catch {

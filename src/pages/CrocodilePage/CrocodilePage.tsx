@@ -16,6 +16,7 @@ import { PickPlayerSheet } from '../../components/PickPlayerSheet/PickPlayerShee
 import { PlayerList } from '../../components/PlayerList/PlayerList'
 import { ScreenLayout } from '../../components/ScreenLayout/ScreenLayout'
 import { ScoreBoard } from '../../components/ScoreBoard/ScoreBoard'
+import { StartButtons } from '../../components/StartButtons/StartButtons'
 import { StepHeader } from '../../components/StepHeader/StepHeader'
 import { TargetSetting } from '../../components/TargetSetting/TargetSetting'
 import { MIN_PLAYERS, type Mode } from '../../games/crocodile/crocodile'
@@ -37,7 +38,9 @@ export function CrocodilePage() {
   const game = useCrocodile()
   const [step, setStep] = useState<SetupStep>('intro')
   if (game.state.mode === 'teams') return <TeamsGame game={game} />
-  if (game.state.phase === 'setup') return <SetupScreen game={game} step={step} onStep={setStep} />
+  if (game.state.phase === 'setup' || game.waiting) {
+    return <SetupScreen game={game} step={step} onStep={setStep} />
+  }
   if (game.state.phase === 'over') {
     // Crocodile has two modes, so changing the settings starts from its first screen.
     const changeSettings = () => {
@@ -97,7 +100,14 @@ function SetupScreen({ game, step, onStep }: SetupScreenProps) {
 
   if (step === 'intro') {
     return (
-      <ScreenLayout footer={<Button onClick={() => onStep('players')}>{t('ui.newGame')}</Button>}>
+      <ScreenLayout
+        footer={
+          <StartButtons
+            onContinue={game.waiting ? game.enterGame : undefined}
+            onNewGame={() => onStep('players')}
+          />
+        }
+      >
         <Intro game={game} />
       </ScreenLayout>
     )

@@ -14,8 +14,6 @@ import { COLOR_COUNT } from '../../players/roster'
 /** Alias's key. Crocodile's team mode plays the same rounds and saves under its own key. */
 export const ALIAS_STORAGE_KEY = 'razom.alias'
 
-export type SetupStep = 'home' | 'teams' | 'settings'
-
 export type TeamDraft = Pick<Team, 'name' | 'color'>
 
 /**
@@ -25,14 +23,13 @@ export type TeamDraft = Pick<Team, 'name' | 'color'>
 export interface Saved {
   teams: TeamDraft[]
   settings: Settings
-  step: SetupStep
   game: Game | null
   /** Words played in earlier games, so a new game doesn't repeat them. */
   used: string[]
 }
 
 export function freshSave(teams: TeamDraft[]): Saved {
-  return { teams, settings: defaultSettings, step: 'home', game: null, used: [] }
+  return { teams, settings: defaultSettings, game: null, used: [] }
 }
 
 export function loadAlias(
@@ -47,12 +44,11 @@ export function loadAlias(
     const saved: Saved = {
       teams: parseTeams(raw.teams) ?? fresh.teams,
       settings: parseSettings(raw.settings),
-      step: raw.step === 'teams' || raw.step === 'settings' ? raw.step : 'home',
       game: parseGame(raw.game),
       used: isStringArray(raw.used) ? raw.used : [],
     }
     // A finished game makes way for a new one, but its words stay played.
-    if (saved.game?.over) return { ...saved, step: 'home', game: null, used: saved.game.used }
+    if (saved.game?.over) return { ...saved, game: null, used: saved.game.used }
     return saved
   } catch {
     return fresh

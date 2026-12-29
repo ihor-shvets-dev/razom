@@ -85,7 +85,8 @@ describe('WhosFirstPage', () => {
     await first.user.click(screen.getByRole('button', { name: 'Відкрити літеру' }))
     first.unmount()
 
-    renderRoute('/games/whos-first')
+    const { user } = renderRoute('/games/whos-first')
+    await user.click(screen.getByRole('button', { name: 'Продовжити' }))
     expect(screen.getByRole('button', { name: 'Відкрити категорію' })).toBeInTheDocument()
   })
 })

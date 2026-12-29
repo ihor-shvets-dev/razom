@@ -18,7 +18,7 @@ export function WhosCloserPage() {
   const [confirmingEnd, setConfirmingEnd] = useState(false)
   const { game } = actions
 
-  if (!game) return <SetupScreen game={actions} />
+  if (!game || actions.waiting) return <SetupScreen game={actions} />
   if (game.phase === 'end') return <EndScreen game={game} actions={actions} />
 
   const askEnd = () => setConfirmingEnd(true)

@@ -11,6 +11,7 @@ import { PlayerList } from '../../components/PlayerList/PlayerList'
 import { ScreenLayout } from '../../components/ScreenLayout/ScreenLayout'
 import { SettingsColumns } from '../../components/SettingsColumns/SettingsColumns'
 import { SettingsSection } from '../../components/SettingsSection/SettingsSection'
+import { StartButtons } from '../../components/StartButtons/StartButtons'
 import { StepHeader } from '../../components/StepHeader/StepHeader'
 import { TargetSetting } from '../../components/TargetSetting/TargetSetting'
 import { TeamsEditor } from '../../components/TeamsEditor/TeamsEditor'
@@ -21,17 +22,15 @@ import { DEFAULT_LANGUAGE, isSupportedLanguage } from '../../i18n/language'
 import { isSplitInto, splitIntoTeams } from '../../players/roster'
 import { useSplitSettings, type SplitSettings } from '../../hooks/useSplitSettings'
 import { CATEGORIES, CATEGORY_EMOJI } from '../../games/whos-closer/questions/bank'
-import type { SetupStep } from '../../games/whos-closer/storage'
 import {
   MAX_PLAYERS,
   MIN_PLAYERS,
   toggleCategory,
   type SetupError,
 } from '../../games/whos-closer/whosCloser'
-import type { WhosCloser } from './useWhosCloser'
+import { SETUP_STEPS, type SetupStep, type WhosCloser } from './useWhosCloser'
 import styles from './WhosCloserPage.module.css'
 
-const STEPS: readonly SetupStep[] = ['home', 'players', 'settings']
 const MODES = [
   { value: 'closest', emoji: '🎯' },
   { value: 'moreLess', emoji: '↕️' },
@@ -43,7 +42,9 @@ export function SetupScreen({ game }: { game: WhosCloser }) {
   const [error, setError] = useState<SetupError | null>(null)
   const { step, settings } = game
   const isTeams = settings.mode === 'moreLess'
-  const index = STEPS.indexOf(step)
+  // Both modes share the saved game, so it is offered only under its own mode.
+  const canContinue = game.waiting && game.game?.mode === settings.mode
+  const index = SETUP_STEPS.indexOf(step)
   const split = useSplitSettings()
   const onCategories = step === 'settings' && split.separate && split.showSecond
   const lastStep = step === 'settings' && split.showSecond
@@ -78,7 +79,7 @@ export function SetupScreen({ game }: { game: WhosCloser }) {
       }
       return
     }
-    goTo(STEPS[index + 1] ?? 'home')
+    goTo(SETUP_STEPS[index + 1] ?? 'home')
   }
 
   const title =
@@ -101,20 +102,23 @@ export function SetupScreen({ game }: { game: WhosCloser }) {
               current: onCategories ? 3 : index,
               total: split.separate ? 3 : 2,
             }}
-            onBack={() => (onCategories ? split.close() : goTo(STEPS[index - 1] ?? 'home'))}
+            onBack={() => (onCategories ? split.close() : goTo(SETUP_STEPS[index - 1] ?? 'home'))}
           />
         )
       }
       footer={
         <>
           {error && <FormError>{errorText(error)}</FormError>}
-          <Button onClick={goForward}>
-            {step === 'home'
-              ? t('ui.newGame')
-              : lastStep
-                ? t('whosCloser.options.start')
-                : t('ui.next')}
-          </Button>
+          {step === 'home' ? (
+            <StartButtons
+              onContinue={canContinue ? game.enterGame : undefined}
+              onNewGame={goForward}
+            />
+          ) : (
+            <Button onClick={goForward}>
+              {lastStep ? t('whosCloser.options.start') : t('ui.next')}
+            </Button>
+          )}
         </>
       }
     >

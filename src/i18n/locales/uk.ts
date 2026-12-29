@@ -74,6 +74,7 @@ export const uk: Translation = {
     scores: 'Рахунок',
     back: 'Назад',
     next: 'Далі',
+    continueGame: 'Продовжити',
     newGame: 'Нова гра',
     settings: 'Налаштування гри',
     categories: 'Категорії',

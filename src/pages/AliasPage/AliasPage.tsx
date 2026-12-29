@@ -19,9 +19,9 @@ interface TeamRoundsProps {
 
 /** Setup, then rounds until a team wins. Crocodile's team mode plays these too. */
 export function TeamRounds({ alias, intro }: TeamRoundsProps) {
-  const { game, round } = alias
+  const { game, round, waiting } = alias
 
-  if (!game) return <SetupScreen alias={alias} intro={intro} />
+  if (!game || waiting) return <SetupScreen alias={alias} intro={intro} />
   if (game.over) return <EndScreen game={game} alias={alias} />
   if (!round) return <ReadyScreen game={game} alias={alias} />
   if (round.stage === 'review') return <ReviewScreen game={game} round={round} alias={alias} />

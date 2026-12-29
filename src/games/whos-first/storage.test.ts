@@ -20,7 +20,7 @@ describe("who's first storage", () => {
     const storage = memoryStorage()
     const settings = { ...defaultSettings, target: 7 }
     const game = award(reveal(reveal(startGame(settings, ['Ann', 'Bob'], alphabet))), 0, alphabet)
-    const saved: Saved = { settings, step: 'settings', game }
+    const saved: Saved = { settings, game }
     saveWhosFirst(saved, storage)
 
     expect(loadWhosFirst(storage)).toEqual(saved)
@@ -34,7 +34,6 @@ describe("who's first storage", () => {
   it('repairs bad settings and drops a bad game', () => {
     const raw = JSON.stringify({
       settings: { target: 500, groups: ['geo', 'space'], hardLetters: true },
-      step: 'game',
       game: { players: [{ name: 'Ann', score: -1 }] },
     })
     expect(loadWhosFirst(memoryStorage(raw))).toEqual({

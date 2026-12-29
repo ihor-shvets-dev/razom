@@ -20,6 +20,7 @@ import { loadCrocodile, saveCrocodile } from '../../games/crocodile/storage'
 import { WORDS } from '../../games/crocodile/words'
 import { levelOf } from '../../games/shared/difficulty'
 import { sounds } from '../../feedback/sounds'
+import { useSavedGame } from '../../hooks/useSavedGame'
 import { DEFAULT_LANGUAGE, isSupportedLanguage } from '../../i18n/language'
 import { checkPlayers, MAX_PLAYERS, resolveNames, type PlayersError } from '../../players/players'
 
@@ -29,6 +30,7 @@ export function useCrocodile() {
   const language = isSupportedLanguage(i18n.language) ? i18n.language : DEFAULT_LANGUAGE
   const words = WORDS[language]
   const [state, setState] = useState(loadCrocodile)
+  const { waiting, enterGame } = useSavedGame(state.phase === 'play')
   const players = usePlayers(MIN_PLAYERS)
 
   useEffect(() => saveCrocodile(state), [state])
@@ -36,13 +38,18 @@ export function useCrocodile() {
 
   return {
     state,
+    /** An unfinished game waits on the first screen for `enterGame`. */
+    waiting,
+    enterGame,
     /** The level of the open word, which "mix" doesn't tell. */
     level: state.current === null ? null : levelOf(words, state.current),
     checkPlayers: (): PlayersError | null => checkPlayers(names(), MAX_PLAYERS),
     start: (): PlayersError | null => {
       const error = checkPlayers(names(), MAX_PLAYERS)
-      if (!error) setState(startGame(state, names()))
-      return error
+      if (error) return error
+      setState(startGame(state, names()))
+      enterGame()
+      return null
     },
     flip: () => setState(flip(state, words)),
     skip: () => setState(skip(state, words)),

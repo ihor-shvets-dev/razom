@@ -2,7 +2,10 @@ import type { Language } from '../../i18n/language'
 import { WORDS as CROCODILE_WORDS } from '../crocodile/words'
 import type { WordList } from '../shared/difficulty'
 import { WORDS as ALIAS_WORDS } from '../shared/words'
-import { ALIAS_STORAGE_KEY, type SetupStep } from './storage'
+import { ALIAS_STORAGE_KEY } from './storage'
+
+export const SETUP_STEPS = ['home', 'teams', 'settings'] as const
+export type SetupStep = (typeof SETUP_STEPS)[number]
 
 /**
  * Alias's team rounds (teams, a clock, guessed and skipped words, a target) are

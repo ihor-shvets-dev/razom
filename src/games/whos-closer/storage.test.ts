@@ -21,9 +21,9 @@ describe('whos-closer storage', () => {
       startGame(settings, ['Ann', 'Bo'], () => 0),
       42,
     )
-    saveWhosCloser({ settings, step: 'settings', game }, storage)
+    saveWhosCloser({ settings, game }, storage)
 
-    expect(loadWhosCloser(storage)).toEqual({ settings, step: 'settings', game })
+    expect(loadWhosCloser(storage)).toEqual({ settings, game })
   })
 
   it('starts fresh on missing or broken data', () => {
@@ -35,7 +35,6 @@ describe('whos-closer storage', () => {
     const storage = memoryStorage(
       JSON.stringify({
         settings: { ...defaultSettings, target: 999, mode: 'moreLess' },
-        step: 'nowhere',
         game: { phase: 'answer', question: { kind: 'bank', id: 'not-a-question' } },
       }),
     )
@@ -43,7 +42,6 @@ describe('whos-closer storage', () => {
 
     expect(saved.settings.target).toBe(MAX_TARGET)
     expect(saved.settings.mode).toBe('moreLess')
-    expect(saved.step).toBe('home')
     expect(saved.game).toBeNull()
   })
 })
